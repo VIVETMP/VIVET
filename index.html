@@ -56,10 +56,10 @@
             --accent-3: #FF007F;
             --accent-glow: rgba(0, 229, 255, 0.38);
             
-            --font-display: -apple-system, BlinkMacSystemFont, 'Outfit', 'Helvetica Neue', sans-serif;
-            --font-main: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Outfit', 'Helvetica Neue', sans-serif;
+            --font-main: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
             
-            /* Curvas nativas estilo iOS / Apple Music (60/120fps fluid) */
+            /* Curvas nativas estilo iOS / Apple Music */
             --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
             --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
             
@@ -83,7 +83,7 @@
         }
 
         /* ==================================================================
-           FONDO FLUIDO OPTIMIZADO (BAJO CONSUMO GPU, ALTA FLUIDEZ)
+           FONDO FLUIDO OPTIMIZADO
            ================================================================== */
         #ambient-bg, .np-bg-wrap {
             position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
@@ -96,7 +96,6 @@
             inset: -15%;
             width: 130%;
             height: 130%;
-            /* Desenfoque ligero + sprites suavizados = 10x más rápido que blur(85px) */
             filter: blur(26px) saturate(185%) contrast(108%);
             transform: translate3d(0, 0, 0);
             will-change: transform;
@@ -247,7 +246,6 @@
         .player-pill { pointer-events: auto; width: 100%; max-width: 1100px; height: var(--player-height); background: var(--bg-glass-heavy); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); border: 1px solid var(--border-highlight); border-radius: 26px; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; box-shadow: 0 28px 65px rgba(0,0,0,0.68), inset 0 1px 2px rgba(255,255,255,0.15); transition: transform 0.35s var(--ease-fluid), border-color 0.3s ease; position: relative; overflow: hidden; will-change: transform; }
         .player-pill:hover { transform: translate3d(0, -4px, 0); border-color: rgba(255,255,255,0.25); }
         
-        /* Barra superior GPU pura (sin reflow de layout) */
         .progress-mini-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.06); overflow: hidden; }
         .progress-mini-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); transform: scaleX(0); transform-origin: left center; will-change: transform; box-shadow: 0 0 12px var(--accent-glow); }
 
@@ -273,7 +271,6 @@
         .scrubber-container { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 480px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); font-variant-numeric: tabular-nums; }
         .scrubber-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; cursor: pointer; position: relative; transition: height 0.25s var(--ease-fluid), background-color 0.2s ease; overflow: visible; contain: layout style; }
         .scrubber-bg:hover { height: 10px; background: rgba(255,255,255,0.25); }
-        /* Sin transition: width para no pelear con requestAnimationFrame a 60/120fps */
         .scrubber-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent-1), #fff); border-radius: 4px; position: relative; box-shadow: 0 0 14px var(--accent-glow); }
         .scrubber-fill::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%) scale(0); width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform 0.25s var(--ease-fluid); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
         .scrubber-bg:hover .scrubber-fill::after { transform: translateY(-50%) scale(1); }
@@ -288,7 +285,7 @@
         .btn-fullscreen:hover { background: rgba(255,255,255,0.18); transform: scale(1.1); color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: var(--accent-1); }
 
         /* ==================================================================
-           FULLSCREEN NOW PLAYING (ANIMACIÓN NATIVA FLUIDA)
+           FULLSCREEN NOW PLAYING (ESTILO APPLE MUSIC AUTÉNTICO)
            ================================================================== */
         #np-fs {
             position: fixed; inset: 0; z-index: 100;
@@ -304,11 +301,9 @@
         }
 
         .np-bg-wrap { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        /* Viñeta equilibrada para que el blanco puro de las letras resalte al 100% */
         .np-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 60% 45%, rgba(4, 4, 12, 0.28) 0%, rgba(4, 4, 12, 0.68) 100%); z-index: 2; }
         .np-grain { position: absolute; inset: 0; z-index: 3; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none;}
 
-        /* Botón cerrar */
         @media (min-width: 1025px) {
             .btn-collapse {
                 position: absolute; top: 40px; left: 40px; width: 44px; height: 44px;
@@ -324,7 +319,6 @@
             .btn-collapse-mob { display: none; }
         }
 
-        /* Proporciones Desktop */
         @media (min-width: 1025px) {
             .np-layout { 
                 position: relative; z-index: 3; display: flex; 
@@ -412,43 +406,46 @@
                 width: calc(100% - 930px);
                 height: 100%; display: flex; flex-direction: column; justify-content: center;
                 padding-right: 100px;
+                background: transparent !important;
                 mask-image: linear-gradient(to bottom, 
                     transparent 0%, 
-                    rgba(0,0,0,0.6) 8%, 
-                    rgba(0,0,0,1) 16%, 
+                    rgba(0,0,0,0.5) 7%, 
+                    rgba(0,0,0,1) 15%, 
                     rgba(0,0,0,1) 82%, 
-                    rgba(0,0,0,0.6) 92%, 
+                    rgba(0,0,0,0.5) 92%, 
                     transparent 100%
                 );
                 -webkit-mask-image: linear-gradient(to bottom, 
                     transparent 0%, 
-                    rgba(0,0,0,0.6) 8%, 
-                    rgba(0,0,0,1) 16%, 
+                    rgba(0,0,0,0.5) 7%, 
+                    rgba(0,0,0,1) 15%, 
                     rgba(0,0,0,1) 82%, 
-                    rgba(0,0,0,0.6) 92%, 
+                    rgba(0,0,0,0.5) 92%, 
                     transparent 100%
                 );
             }
             .lyrics-scroll-area {
                 position: relative; height: 100%; overflow: hidden; 
-                padding: 0; margin: 0;
+                padding: 0; margin: 0; background: transparent !important;
             }
 
             #lyrics-content {
                 width: 100%;
                 height: 100%;
+                background: transparent !important;
             }
             #lyrics-content .amll-lyric-player {
-                /* BLANCO PURO #FFFFFF (antes estaba en 0.45 lo cual volvía pálidas todas las letras) */
                 --amll-lp-color: #ffffff !important;
-                --amll-lp-bg-color: rgba(255, 255, 255, 0.14) !important;
+                --amll-lp-active-color: #ffffff !important;
+                --amll-lp-bg-color: transparent !important;
+                --amll-lp-hover-bg-color: transparent !important;
                 --amll-lp-font-size: 56px !important;
-                --amll-lp-hover-bg-color: rgba(255,255,255,0.08);
+                --amll-lp-line-height: 1.18 !important;
                 color: #ffffff !important;
-                /* Normal blend evita que mask-image apague el glow de plus-lighter */
+                background: transparent !important;
                 mix-blend-mode: normal !important;
                 font-weight: 800 !important;
-                letter-spacing: -0.02em;
+                letter-spacing: -0.025em;
                 display: flex !important;
                 flex-direction: column !important;
                 -webkit-font-smoothing: antialiased;
@@ -457,17 +454,30 @@
             #lyrics-content .amll-lyric-player .amll-lyric-line {
                 margin-bottom: 24px !important;
                 color: #ffffff !important;
-                /* Glow blanco puro vibrante y luminoso */
                 text-shadow: 0 0 18px rgba(255, 255, 255, 0.65), 0 0 38px rgba(255, 255, 255, 0.28);
             }
         }
 
-        /* Reglas globales de blanco puro y glow vibrante para letras (Desktop & Mobile) */
+        /* ELIMINA CUALQUIER CUADRO / FONDO DETRÁS DE LAS LETRAS + BLANCO PURO CON GLOW */
         #lyrics-content .amll-lyric-player {
             --amll-lp-color: #ffffff !important;
-            --amll-lp-bg-color: rgba(255, 255, 255, 0.14) !important;
+            --amll-lp-active-color: #ffffff !important;
+            --amll-lp-bg-color: transparent !important;
+            --amll-lp-hover-bg-color: transparent !important;
             color: #ffffff !important;
+            background: transparent !important;
+            background-color: transparent !important;
             mix-blend-mode: normal !important;
+        }
+        #lyrics-content .amll-lyric-player [data-amll-role="line-wrapper"],
+        #lyrics-content .amll-lyric-player [data-amll-role="line"],
+        #lyrics-content .amll-lyric-player .amll-lyric-line,
+        #lyrics-content .amll-lyric-player > div,
+        #lyrics-content .amll-lyric-player > div:hover {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
         }
         #lyrics-content .amll-lyric-player span {
             text-shadow: 0 0 16px rgba(255, 255, 255, 0.68), 0 0 34px rgba(255, 255, 255, 0.32);
@@ -540,11 +550,20 @@
             }
             .np-main-controls { gap: 40px; margin-top: 15px; }
             
-            .np-right-pane { width: 100%; max-width: 400px; flex: none; height: 70vh; position: relative; margin-top: 10px; }
-            .lyrics-scroll-area { padding: 10vh 4vw 30vh 4vw; }
+            .np-right-pane {
+                width: 100%; max-width: 400px; flex: none; height: 70vh; position: relative; margin-top: 10px;
+                background: transparent !important;
+                mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 85%, transparent 100%);
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 85%, transparent 100%);
+            }
+            .lyrics-scroll-area { padding: 0; height: 100%; overflow: hidden; background: transparent !important; }
+            #lyrics-content { width: 100%; height: 100%; background: transparent !important; }
             #lyrics-content .amll-lyric-player {
                 --amll-lp-font-size: 32px !important;
                 --amll-lp-color: #ffffff !important;
+                --amll-lp-bg-color: transparent !important;
+                --amll-lp-hover-bg-color: transparent !important;
+                background: transparent !important;
                 mix-blend-mode: normal !important;
             }
             #lyrics-content .amll-lyric-player .amll-lyric-line {
@@ -840,7 +859,6 @@
                     { x: 0.15, y: 0.75, r: 0.52, colorKey: 'c4', speed: 0.60, phase: 3.3 }
                 ];
 
-                // Sprites pre-renderizados (evita crear gradientes en cada frame)
                 this.sprites = {};
                 this.rebuildSprites();
             }
@@ -1028,7 +1046,6 @@
         let _lastBgFrameMs = 0;
         let _lastRenderedSec = -1;
 
-        // Caché de nodos DOM para renderLoop a 60/120fps sin consultas por frame
         const ui = {};
 
         function initAudioEngine() {
@@ -1223,6 +1240,7 @@
             if (activeAudio.duration) {
                 activeAudio.currentTime = Math.max(0, Math.min(activeAudio.duration, activeAudio.currentTime + seconds));
                 _lastRenderedSec = -1;
+                if (lyricPlayer) lyricPlayer.setCurrentTime(Math.round(activeAudio.currentTime * 1000), true);
             }
         }
         
@@ -1238,6 +1256,7 @@
             const r = el.getBoundingClientRect(); 
             activeAudio.currentTime = ((e.clientX - r.left) / r.width) * activeAudio.duration; 
             _lastRenderedSec = -1;
+            if (lyricPlayer) lyricPlayer.setCurrentTime(Math.round(activeAudio.currentTime * 1000), true);
         }
         
         function changeVolume(e, el) {
@@ -1265,6 +1284,7 @@
                 ui.np.classList.add('active'); 
                 ui.app.classList.add('scaled'); 
                 if (lyricPlayer) {
+                    lyricPlayer.setCurrentTime(Math.round(activeAudio.currentTime * 1000), true);
                     setTimeout(() => lyricPlayer.calcLayout(true, true), 50);
                 }
             } else { 
@@ -1274,7 +1294,7 @@
         }
 
         /* ==================================================================
-           LETRAS TTML SINCRONIZADAS (@applemusic-like-lyrics/core)
+           LETRAS TTML SINCRONIZADAS (FÍSICAS Y ANIMACIÓN APPLE MUSIC)
            ================================================================== */
         let lyricPlayer = null;
 
@@ -1284,9 +1304,30 @@
             if (!LyricPlayerCtor) throw new Error("AMLL Core not loaded");
             
             lyricPlayer = new LyricPlayerCtor();
+
+            // Física de resortes estilo Apple Music iPad / macOS (cascada fluida y orgánica)
             lyricPlayer.setEnableSpring(true);
             lyricPlayer.setEnableBlur(true);
             lyricPlayer.setEnableScale(true);
+
+            if (typeof lyricPlayer.setAlignAnchor === 'function') {
+                lyricPlayer.setAlignAnchor('center');
+            }
+            if (typeof lyricPlayer.setAlignPosition === 'function') {
+                lyricPlayer.setAlignPosition(0.38);
+            }
+            if (typeof lyricPlayer.setWordFadeWidth === 'function') {
+                lyricPlayer.setWordFadeWidth(0.5);
+            }
+            if (typeof lyricPlayer.setLinePosYSpringParams === 'function') {
+                lyricPlayer.setLinePosYSpringParams({ mass: 1.0, damping: 16.0, stiffness: 105, soft: false });
+            }
+            if (typeof lyricPlayer.setLinePosXSpringParams === 'function') {
+                lyricPlayer.setLinePosXSpringParams({ mass: 1.0, damping: 16.0, stiffness: 110, soft: false });
+            }
+            if (typeof lyricPlayer.setLineScaleSpringParams === 'function') {
+                lyricPlayer.setLineScaleSpringParams({ mass: 1.0, damping: 15.0, stiffness: 100, soft: false });
+            }
 
             document.getElementById('lyrics-content').appendChild(lyricPlayer.getElement());
 
@@ -1296,6 +1337,7 @@
                 if (line) {
                     activeAudio.currentTime = line.startTime / 1000;
                     _lastRenderedSec = -1;
+                    lyricPlayer.setCurrentTime(line.startTime, true);
                     activeAudio.play();
                     setPlayIcon(true);
                 }
@@ -1464,8 +1506,10 @@
                 const res = await fetch(url); 
                 const text = await res.text(); 
                 const lyricLines = parseToAMLLLines(text);
+                const nowMs = Math.round(activeAudio.currentTime * 1000);
                 
-                player.setLyricLines(lyricLines, activeAudio.currentTime * 1000);
+                player.setLyricLines(lyricLines, nowMs);
+                player.setCurrentTime(nowMs, true);
                 player.calcLayout(true, true);
 
             } catch(e) {
@@ -1486,7 +1530,7 @@
         }
 
         /* ==================================================================
-           BUCLE DE RENDERIZADO PRINCIPAL DE ALTO RENDIMIENTO (60/120 FPS)
+           BUCLE DE RENDERIZADO PRINCIPAL (60/120 FPS)
            ================================================================== */
         function renderLoop(rafTime) {
             if (!rafTime) rafTime = performance.now();
@@ -1499,7 +1543,6 @@
                 const audioEnergy = getAudioEnergy();
                 interpolatePalette();
 
-                // Renderizar solo el fondo fluido actualmente visible en pantalla
                 if (isNPOpen) {
                     if (npFluid) npFluid.render(audioEnergy, dtFactor);
                 } else {
@@ -1530,14 +1573,13 @@
                             ui.timeTotNp.textContent = "-" + fmt(Math.max(0, dur - cur));
                         }
                         if (lyricPlayer) { 
-                            const visualTime = cur + 0.08;
+                            const visualTimeMs = Math.round((cur + 0.04) * 1000);
                             const deltaMs = _lyricLastFrameMs ? Math.min(100, rafTime - _lyricLastFrameMs) : 16.67;
                             _lyricLastFrameMs = rafTime;
-                            lyricPlayer.setCurrentTime(visualTime * 1000);
+                            lyricPlayer.setCurrentTime(visualTimeMs);
                             lyricPlayer.update(deltaMs);
                         }
                     } else {
-                        // Barra mini con transform scaleX (cero layout reflow)
                         ui.barMini.style.transform = `scaleX(${ratio})`;
                         ui.barDesk.style.width = pct;
                         if (curSec !== _lastRenderedSec) {
@@ -1593,7 +1635,6 @@
            INICIALIZACIÓN
            ================================================================== */
         function init() {
-            // Cachear referencias DOM críticas
             ui.np = document.getElementById('np-fs');
             ui.app = document.getElementById('app-wrapper');
             ui.barMini = document.getElementById('bar-fill-mini');
