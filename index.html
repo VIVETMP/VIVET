@@ -82,7 +82,7 @@
         }
 
         /* ==================================================================
-           FONDO FLUIDO OPTIMIZADO (CRISTALINO Y SIN GRANO SOBRE LETRAS)
+           FONDO FLUIDO OPTIMIZADO
            ================================================================== */
         #ambient-bg, .np-bg-wrap {
             position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
@@ -201,8 +201,8 @@
         .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); margin-bottom: 4px; }
         .card-subtitle { font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .card.active .card-title { color: var(--accent-1); text-shadow: 0 0 14px var(--accent-glow); }
-        .card-badge { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.8px; z-index: 3; border: 1px solid rgba(255,255,255,0.15); }
-        .card-badge.playing { background: var(--accent-1); color: #000; border-color: var(--accent-1); box-shadow: 0 0 18px var(--accent-glow); }
+        .card-badge { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.8px; z-index: 3; border: 1px solid rgba(255,255,255,0.15); display: none; }
+        .card.active .card-badge.playing { display: block; background: var(--accent-1); color: #000; border-color: var(--accent-1); box-shadow: 0 0 18px var(--accent-glow); }
 
         .track-list { display: flex; flex-direction: column; gap: 8px; width: 100%; padding-bottom: 40px;}
         .track-row { display: flex; align-items: center; gap: 24px; padding: 16px 24px; border-radius: 18px; cursor: pointer; transition: transform 0.25s var(--ease-fluid), background-color 0.25s ease; border: 1px solid transparent; background: transparent; }
@@ -594,7 +594,7 @@
             <section id="view-songs" class="view-section active">
                 <div class="page-header">
                     <h1>Escuchar ahora</h1>
-                    <p>Lanzamiento exclusivo y selección esencial.</p>
+                    <p>Lanzamientos exclusivos y selección esencial.</p>
                 </div>
                 <div class="grid-container" id="grid-songs"></div>
             </section>
@@ -641,8 +641,8 @@
                     <img src="" id="det-album-img" class="hero-img" crossorigin="anonymous">
                     <div class="hero-meta">
                         <span class="hero-label">Sencillo</span>
-                        <h1 class="hero-title" id="det-album-title">Modo Oculto</h1>
-                        <h2 class="hero-subtitle" id="det-album-artist">Yan Block</h2>
+                        <h1 class="hero-title" id="det-album-title">Título</h1>
+                        <h2 class="hero-subtitle" id="det-album-artist">Artista</h2>
                         <div class="hero-stats" id="det-album-info">2026 • 1 Canción</div>
                         <div class="hero-actions"><button class="btn-primary" onclick="playCurrentAlbum()"><i class="ph-fill ph-play"></i> Reproducir</button></div>
                     </div>
@@ -657,7 +657,7 @@
                     <img src="" id="det-artist-img" class="hero-img is-circle" crossorigin="anonymous">
                     <div class="hero-meta">
                         <span class="hero-label">Artista</span>
-                        <h1 class="hero-title" id="det-artist-name">Yan Block</h1>
+                        <h1 class="hero-title" id="det-artist-name">Artista</h1>
                         <div class="hero-stats"><i class="ph-fill ph-seal-check" style="color:var(--accent-1); font-size:20px;"></i> Artista Oficial Verificado</div>
                     </div>
                 </div>
@@ -696,9 +696,9 @@
             <div class="player-controls">
                 <div class="controls-buttons">
                     <i class="ph-fill ph-shuffle"></i>
-                    <i class="ph-fill ph-skip-back" onclick="seekRelative(-10)"></i>
+                    <i class="ph-fill ph-skip-back" onclick="prevSong()"></i>
                     <div class="btn-play-circle" onclick="togglePlay()"><i class="ph-fill ph-play" id="icon-play-desk"></i></div>
-                    <i class="ph-fill ph-skip-forward" onclick="seekRelative(10)"></i>
+                    <i class="ph-fill ph-skip-forward" onclick="nextSong()"></i>
                     <i class="ph-bold ph-repeat"></i>
                 </div>
                 <div class="scrubber-container">
@@ -753,9 +753,9 @@
 
                     <div class="np-main-controls">
                         <i class="ph-bold ph-shuffle" style="font-size: 20px; color: rgba(255,255,255,0.5);"></i>
-                        <i class="ph-fill ph-skip-back" onclick="seekRelative(-10)" style="font-size: 38px;"></i>
+                        <i class="ph-fill ph-skip-back" onclick="prevSong()" style="font-size: 38px;"></i>
                         <i class="ph-fill ph-play" id="icon-play-np" onclick="togglePlay()" style="font-size: 48px;"></i>
-                        <i class="ph-fill ph-skip-forward" onclick="seekRelative(10)" style="font-size: 38px;"></i>
+                        <i class="ph-fill ph-skip-forward" onclick="nextSong()" style="font-size: 38px;"></i>
                         <i class="ph-bold ph-repeat" style="font-size: 20px; color: rgba(255,255,255,0.5);"></i>
                     </div>
                 </div>
@@ -772,11 +772,15 @@
 
     <script>
         /* ==================================================================
-           DATOS EXCLUSIVOS: MODO OCULTO - YAN BLOCK
+           CATÁLOGO DE MÚSICA (MODO OCULTO + EN TUS SUEÑOS)
            ================================================================== */
         const MODO_OCULTO_COVER = "https://file.garden/at9scU_zRwyf0YlT/MODO%20OCULTO.jpg";
         const MODO_OCULTO_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/Yan%20Block%20-%20Modo%20Oculto%20(Video%20Oficial)%20-%20Yan%20Block%20(youtube).mp3";
         const MODO_OCULTO_LRC   = "https://file.garden/at9scU_zRwyf0YlT/Modo%20Oculto.ttml";
+
+        const EN_TUS_SUENOS_COVER = "https://file.garden/at9scU_zRwyf0YlT/EN%20TUS%20SUENOS.jpg";
+        const EN_TUS_SUENOS_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/En%20Tus%20Sue%C3%B1os_spotdown.org.mp3";
+        const EN_TUS_SUENOS_LRC   = "https://file.garden/at9scU_zRwyf0YlT/Arc%C3%A1ngel%20%26%20Yan%20Block%20-%20En%20Tus%20Suen%CC%83os.ttml";
 
         const albumsData = [
             { 
@@ -784,6 +788,13 @@
                 title: "Modo Oculto", 
                 artist: "Yan Block", 
                 cover: MODO_OCULTO_COVER, 
+                year: "2026" 
+            },
+            { 
+                id: "en-tus-suenos-single", 
+                title: "En Tus Sueños", 
+                artist: "Arcángel & Yan Block", 
+                cover: EN_TUS_SUENOS_COVER, 
                 year: "2026" 
             }
         ];
@@ -798,6 +809,16 @@
                 album: "modo-oculto-single",
                 trackNum: 1,
                 coverLoaded: true
+            },
+            { 
+                title: "En Tus Sueños", 
+                artist: "Arcángel & Yan Block", 
+                url: EN_TUS_SUENOS_AUDIO, 
+                lrc: EN_TUS_SUENOS_LRC,
+                cover: EN_TUS_SUENOS_COVER,
+                album: "en-tus-suenos-single",
+                trackNum: 1,
+                coverLoaded: true
             }
         ];
 
@@ -805,6 +826,10 @@
             { 
                 name: "Yan Block", 
                 img: MODO_OCULTO_COVER 
+            },
+            { 
+                name: "Arcángel", 
+                img: EN_TUS_SUENOS_COVER 
             }
         ];
 
@@ -917,7 +942,7 @@
             npFluid = new AppleMusicFluidMeshEngine('np-fluid-canvas');
         }
 
-        function extractDynamicPaletteFromImage(imgUrl) {
+        function extractDynamicPaletteFromImage(imgUrl, songTitle = '') {
             const img = new Image();
             img.crossOrigin = "anonymous";
             img.src = imgUrl;
@@ -956,10 +981,10 @@
                         return;
                     }
                 } catch (e) {}
-                setModoOcultoSignaturePalette();
+                setSignaturePaletteForSong(songTitle);
             };
 
-            img.onerror = () => setModoOcultoSignaturePalette();
+            img.onerror = () => setSignaturePaletteForSong(songTitle);
         }
 
         function boostVibrance(rgb) {
@@ -971,14 +996,24 @@
             };
         }
 
-        function setModoOcultoSignaturePalette() {
-            targetPalette = {
-                c1: { r: 0, g: 229, b: 255 },
-                c2: { r: 157, g: 0, b: 255 },
-                c3: { r: 255, g: 15, b: 125 },
-                c4: { r: 10, g: 18, b: 45 },
-                bg: "#070710"
-            };
+        function setSignaturePaletteForSong(songTitle = '') {
+            if (normalizeStr(songTitle).includes('suenos')) {
+                targetPalette = {
+                    c1: { r: 135, g: 85, b: 255 },
+                    c2: { r: 255, g: 55, b: 135 },
+                    c3: { r: 0, g: 205, b: 255 },
+                    c4: { r: 18, g: 12, b: 42 },
+                    bg: "#090714"
+                };
+            } else {
+                targetPalette = {
+                    c1: { r: 0, g: 229, b: 255 },
+                    c2: { r: 157, g: 0, b: 255 },
+                    c3: { r: 255, g: 15, b: 125 },
+                    c4: { r: 10, g: 18, b: 45 },
+                    bg: "#070710"
+                };
+            }
             paletteAnimating = true;
             applyPaletteToUI();
         }
@@ -1014,10 +1049,12 @@
         /* ==================================================================
            ESTADO Y MOTOR DE AUDIO
            ================================================================== */
+        let currentPlayingIndex = 0;
+        let currentViewedAlbumId = null;
         let isNPOpen = false;
         let activeAudio = new Audio();
         activeAudio.crossOrigin = "anonymous";
-        activeAudio.src = MODO_OCULTO_AUDIO;
+        activeAudio.src = cancionesData[0].url;
 
         activeAudio.onerror = () => {
             if (activeAudio.crossOrigin) {
@@ -1027,6 +1064,10 @@
             }
         };
 
+        activeAudio.onended = () => {
+            nextSong();
+        };
+
         let audioCtx, masterGain, analyser, audioSource, freqData;
         let globalVolume = 0.75;
         let lastAudioTime = 0;
@@ -1034,8 +1075,13 @@
         let _lyricLastFrameMs = null;
         let _lastBgFrameMs = 0;
         let _lastRenderedSec = -1;
+        let lyricsFetchId = 0;
 
         const ui = {};
+
+        function normalizeStr(str) {
+            return (str || '').toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        }
 
         function initAudioEngine() {
             if (audioCtx) return;
@@ -1100,12 +1146,16 @@
             if (!container) return;
             container.innerHTML = '';
             
-            dataArray.forEach((item) => {
+            dataArray.forEach((item, index) => {
                 if(!item) return;
+                const realIndex = (type === 'song') ? cancionesData.findIndex(s => s.url === item.url) : index;
+                if (type === 'song' && realIndex === -1) return;
+
                 const card = document.createElement('div');
-                card.className = type === 'song' ? `card card-song-0 active` : 'card';
+                card.className = type === 'song' ? `card card-song-${realIndex}` : 'card';
+                if (type === 'song' && currentPlayingIndex === realIndex) card.classList.add('active');
                 
-                if (type === 'song') card.onclick = () => playSong(0);
+                if (type === 'song') card.onclick = () => playSong(realIndex);
                 else if (type === 'album') card.onclick = () => openAlbumDetail(item.id);
                 else if (type === 'artist') card.onclick = () => openArtistDetail(item.name, item.img);
 
@@ -1127,21 +1177,33 @@
         }
 
         function openAlbumDetail(albumId) {
-            const album = albumsData.find(a => a.id === albumId) || albumsData[0];
+            const album = albumsData.find(a => a.id === albumId);
+            if (!album) return;
+            currentViewedAlbumId = albumId;
+
             document.getElementById('det-album-title').textContent = album.title;
             document.getElementById('det-album-artist').textContent = album.artist;
             document.getElementById('det-album-img').src = album.cover;
-            document.getElementById('det-album-info').textContent = `${album.year} • 1 Canción`;
 
-            document.getElementById('tracklist-album').innerHTML = `
-                <div class="track-row active" onclick="playSong(0)">
-                    <div class="track-num">1</div>
+            const tracks = cancionesData.filter(s => s.album === albumId).sort((a, b) => a.trackNum - b.trackNum);
+            document.getElementById('det-album-info').textContent = `${album.year} • ${tracks.length} ${tracks.length === 1 ? 'Canción' : 'Canciones'}`;
+
+            const tracklist = document.getElementById('tracklist-album');
+            tracklist.innerHTML = '';
+            tracks.forEach(song => {
+                const realIndex = cancionesData.findIndex(s => s.url === song.url);
+                const row = document.createElement('div');
+                row.className = `track-row track-row-${realIndex}` + (currentPlayingIndex === realIndex ? ' active' : '');
+                row.onclick = () => playSong(realIndex);
+                row.innerHTML = `
+                    <div class="track-num">${song.trackNum}</div>
                     <div class="track-info">
-                        <div class="track-title">Modo Oculto</div>
-                        <div class="track-artist">Yan Block</div>
+                        <div class="track-title">${song.title}</div>
+                        <div class="track-artist">${song.artist}</div>
                     </div>
-                </div>
-            `;
+                `;
+                tracklist.appendChild(row);
+            });
 
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById('view-album-detail').classList.add('active');
@@ -1149,15 +1211,20 @@
         }
 
         function playCurrentAlbum() {
-            playSong(0);
+            const firstIdx = cancionesData.findIndex(s => s.album === currentViewedAlbumId);
+            playSong(firstIdx !== -1 ? firstIdx : 0);
         }
 
         function openArtistDetail(name, img) {
             document.getElementById('det-artist-name').textContent = name;
             document.getElementById('det-artist-img').src = img;
             
-            renderGrid(albumsData, 'grid-artist-albums', 'album');
-            renderGrid(cancionesData, 'grid-artist-top', 'song');
+            const qName = normalizeStr(name);
+            const artistAlbums = albumsData.filter(a => normalizeStr(a.artist).includes(qName));
+            const artistSongs = cancionesData.filter(s => normalizeStr(s.artist).includes(qName));
+
+            renderGrid(artistAlbums, 'grid-artist-albums', 'album');
+            renderGrid(artistSongs, 'grid-artist-top', 'song');
 
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById('view-artist-detail').classList.add('active');
@@ -1165,7 +1232,7 @@
         }
 
         function handleSearch(e) {
-            const q = e.target.value.toLowerCase().trim();
+            const q = normalizeStr(e.target.value);
             const hide = (id) => { const el = document.getElementById(id); if (el.tagName === 'H2') el.style.display='none'; else el.innerHTML=''; };
             
             if(!q) {
@@ -1173,9 +1240,9 @@
                 return;
             }
             
-            const resSongs = cancionesData.filter(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
-            const resArts = artistsData.filter(a => a.name.toLowerCase().includes(q));
-            const resAlbs = albumsData.filter(a => a.title.toLowerCase().includes(q) || a.artist.toLowerCase().includes(q));
+            const resSongs = cancionesData.filter(s => normalizeStr(s.title).includes(q) || normalizeStr(s.artist).includes(q));
+            const resArts = artistsData.filter(a => normalizeStr(a.name).includes(q));
+            const resAlbs = albumsData.filter(a => normalizeStr(a.title).includes(q) || normalizeStr(a.artist).includes(q));
 
             document.getElementById('title-search-songs').style.display = resSongs.length ? 'flex' : 'none';
             document.getElementById('title-search-artists').style.display = resArts.length ? 'flex' : 'none';
@@ -1189,17 +1256,54 @@
         /* ==================================================================
            CONTROL DE REPRODUCCIÓN
            ================================================================== */
-        function playSong() {
+        function playSong(idx = 0) {
+            if (idx < 0 || idx >= cancionesData.length) idx = 0;
             ensureAudioContext();
             haptic();
-            
-            activeAudio.currentTime = 0;
+
+            currentPlayingIndex = idx;
+            const song = cancionesData[idx];
+
+            _lastRenderedSec = -1;
+            lastAudioTime = 0;
+            lastTimeUpdate = performance.now();
+
+            activeAudio.pause();
+            if (activeAudio.src !== song.url) {
+                activeAudio.src = song.url;
+            } else {
+                activeAudio.currentTime = 0;
+            }
+
             activeAudio.play().then(() => setPlayIcon(true)).catch(() => {});
-            triggerUIForSong();
+            triggerUIForSong(idx);
         }
 
-        function triggerUIForSong() {
-            const song = cancionesData[0];
+        function nextSong() {
+            haptic();
+            playSong((currentPlayingIndex + 1) % cancionesData.length);
+        }
+
+        function prevSong() {
+            haptic();
+            if (activeAudio.currentTime > 3) {
+                activeAudio.currentTime = 0;
+                _lastRenderedSec = -1;
+                if (lyricPlayer) lyricPlayer.setCurrentTime(0, true);
+            } else {
+                playSong((currentPlayingIndex - 1 + cancionesData.length) % cancionesData.length);
+            }
+        }
+
+        function triggerUIForSong(idx = currentPlayingIndex) {
+            currentPlayingIndex = idx;
+            const song = cancionesData[idx];
+
+            document.querySelectorAll('.card.active').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`.card-song-${idx}`).forEach(el => el.classList.add('active'));
+            document.querySelectorAll('.track-row.active').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`.track-row-${idx}`).forEach(el => el.classList.add('active'));
+
             document.getElementById('player-title').textContent = song.title;
             document.getElementById('player-artist').textContent = song.artist;
             document.getElementById('np-title-large').textContent = song.title;
@@ -1207,7 +1311,7 @@
             document.getElementById('player-img').src = song.cover;
             document.getElementById('np-img-large').src = song.cover;
             
-            extractDynamicPaletteFromImage(song.cover);
+            extractDynamicPaletteFromImage(song.cover, song.title);
             fetchLyrics(song.lrc);
         }
 
@@ -1221,15 +1325,6 @@
             } else { 
                 activeAudio.pause(); 
                 setPlayIcon(false); 
-            }
-        }
-
-        function seekRelative(seconds) {
-            haptic();
-            if (activeAudio.duration) {
-                activeAudio.currentTime = Math.max(0, Math.min(activeAudio.duration, activeAudio.currentTime + seconds));
-                _lastRenderedSec = -1;
-                if (lyricPlayer) lyricPlayer.setCurrentTime(Math.round(activeAudio.currentTime * 1000), true);
             }
         }
         
@@ -1478,6 +1573,7 @@
         }
 
         async function fetchLyrics(url) {
+            const fetchId = ++lyricsFetchId;
             const container = document.getElementById('lyrics-content');
             let player;
             
@@ -1487,12 +1583,17 @@
                 return;
             }
 
+            if (fetchId !== lyricsFetchId) return;
+
+            player.setLyricLines([]);
             let emptyState = document.getElementById('lyrics-empty-state');
             if(emptyState) emptyState.style.display = 'none';
 
             try {
                 const res = await fetch(url); 
                 const text = await res.text(); 
+                if (fetchId !== lyricsFetchId) return;
+
                 const lyricLines = parseToAMLLLines(text);
                 const nowMs = Math.round(activeAudio.currentTime * 1000);
                 
@@ -1501,6 +1602,7 @@
                 player.calcLayout(true, true);
 
             } catch(e) {
+                if (fetchId !== lyricsFetchId) return;
                 player.setLyricLines([]);
                 if(!emptyState) {
                     emptyState = document.createElement('div');
@@ -1650,7 +1752,7 @@
             setupGestures();
             ui.volDesk.style.width = `${globalVolume * 100}%`;
             
-            triggerUIForSong();
+            triggerUIForSong(0);
             requestAnimationFrame(renderLoop);
         }
 
