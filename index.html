@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>VIVETMP Music - Glassy Edition</title>
+    <title>VIVETMP Music - Vivid Aurora Edition</title>
     
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,48 +21,39 @@
         window.__AMLLReady = new Promise((resolve) => {
             window.__AMLLResolver = resolve;
         });
-
-        window.__KawarpResolver = null;
-        window.__KawarpReady = new Promise((resolve) => {
-            window.__KawarpResolver = resolve;
-        });
     </script>
     <script type="module">
         import { LyricPlayer } from "https://esm.sh/@applemusic-like-lyrics/core@0.5.1";
         if (window.__AMLLResolver) window.__AMLLResolver(LyricPlayer);
         else window.__AMLLReady = Promise.resolve(LyricPlayer);
     </script>
-    <script type="module">
-        import { Kawarp } from "https://esm.sh/@kawarp/core@1.4.0";
-        if (window.__KawarpResolver) window.__KawarpResolver(Kawarp);
-        else window.__KawarpReady = Promise.resolve(Kawarp);
-    </script>
     
     <style>
         /* ==================================================================
-           SISTEMA DE DISEÑO GLASSY MUSIC (ESTILO GLASSY-MUSIC-NANKILL)
+           SISTEMA DE DISEÑO GLASSY & VIVID AURORA
            ================================================================== */
         :root {
-            --bg-deep: #07070d;
-            --glass-tint: rgba(0, 229, 255, 0.08);
-            --bg-surface: rgba(14, 14, 22, 0.46);
+            --bg-deep: #070711;
+            --glass-tint: rgba(0, 229, 255, 0.10);
+            --glass-tint-2: rgba(157, 78, 255, 0.10);
+            --bg-surface: rgba(14, 14, 24, 0.44);
             --bg-glass-heavy: rgba(14, 14, 24, 0.56);
-            --bg-glass-light: rgba(255, 255, 255, 0.05);
-            --bg-glass-hover: rgba(255, 255, 255, 0.11);
+            --bg-glass-hover: rgba(255, 255, 255, 0.12);
             
             --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.68);
-            --text-tertiary: rgba(255, 255, 255, 0.38);
+            --text-secondary: rgba(255, 255, 255, 0.72);
+            --text-tertiary: rgba(255, 255, 255, 0.42);
             
-            --border-subtle: rgba(255, 255, 255, 0.10);
-            --border-highlight: rgba(255, 255, 255, 0.18);
-            --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.48);
+            --border-subtle: rgba(255, 255, 255, 0.12);
+            --border-highlight: rgba(255, 255, 255, 0.20);
+            --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.45);
             
-            /* Colores vivos extraídos de la portada */
+            /* Paleta viva dinámica */
             --accent-1: #00E5FF;
-            --accent-2: #9D00FF;
-            --accent-3: #FF007F;
-            --accent-glow: rgba(0, 229, 255, 0.42);
+            --accent-2: #9D4EDD;
+            --accent-3: #FF2E93;
+            --accent-glow: rgba(0, 229, 255, 0.45);
+            --accent-glow-2: rgba(157, 78, 221, 0.35);
             
             --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Outfit', 'Helvetica Neue', sans-serif;
             --font-main: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
@@ -90,7 +81,7 @@
         }
 
         /* ==================================================================
-           FONDO FLUIDO KAWARP (KAWASE BLUR + SIMPLEX DOMAIN WARPING)
+           FONDO AURORA FLUIDO WEBGL (COLORIDO Y LUMINOSO)
            ================================================================== */
         #ambient-bg, .np-bg-wrap {
             position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
@@ -98,7 +89,7 @@
             contain: strict;
         }
 
-        .kawarp-canvas {
+        .aurora-canvas {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -107,24 +98,23 @@
             pointer-events: none;
         }
 
-        /* Solo se aplica blur CSS si cae en el fallback 2D */
-        .kawarp-canvas.is-fallback-2d {
+        .aurora-canvas.is-fallback-2d {
             inset: -15%;
             width: 130%;
             height: 130%;
-            filter: blur(28px) saturate(190%) contrast(110%);
+            filter: blur(28px) saturate(195%) contrast(108%);
             transform: translate3d(0, 0, 0);
         }
 
         .ambient-overlay {
             position: absolute; inset: 0;
-            background: radial-gradient(circle at 50% 35%, rgba(5, 5, 12, 0.25) 0%, rgba(5, 5, 12, 0.58) 100%);
+            background: radial-gradient(circle at 50% 35%, rgba(6, 6, 14, 0.14) 0%, rgba(6, 6, 14, 0.42) 100%);
             z-index: 2;
             pointer-events: none;
         }
 
         /* ==================================================================
-           APP LAYOUT (CRISTAL LÍQUIDO TRANSPARENTE)
+           APP LAYOUT
            ================================================================== */
         #app-wrapper {
             display: flex; width: 100vw; height: 100vh; position: relative; z-index: 10;
@@ -144,17 +134,17 @@
             width: var(--sidebar-width); height: calc(100vh - var(--player-height) - 48px);
             margin: 24px 0 24px 24px; padding: 40px 24px;
             display: flex; flex-direction: column; gap: 48px;
-            background: linear-gradient(160deg, var(--glass-tint), var(--bg-surface));
+            background: linear-gradient(155deg, var(--glass-tint), var(--bg-surface) 55%, var(--glass-tint-2));
             border: 1px solid var(--border-subtle);
             border-radius: 28px;
-            backdrop-filter: blur(28px) saturate(185%); -webkit-backdrop-filter: blur(28px) saturate(185%);
+            backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%);
             flex-shrink: 0; z-index: 20; position: relative;
-            box-shadow: 0 24px 55px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.16);
+            box-shadow: 0 24px 55px rgba(0,0,0,0.32), inset 0 1px 1px rgba(255,255,255,0.2);
             transition: background 0.6s ease, border-color 0.6s ease;
         }
         
         .brand { font-family: var(--font-display); font-size: 26px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 14px; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.45); }
-        .brand i { font-size: 32px; color: var(--accent-1); filter: drop-shadow(0 0 12px var(--accent-glow)); transition: color 0.5s ease; }
+        .brand i { font-size: 32px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 12px var(--accent-glow)); }
         
         .nav-menu { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 2; }
         .nav-item {
@@ -165,7 +155,7 @@
         .nav-item i { font-size: 24px; transition: transform 0.3s var(--ease-fluid), color 0.25s ease; }
         .nav-item:hover { color: var(--text-primary); background: var(--bg-glass-hover); transform: translate3d(6px, 0, 0); }
         .nav-item:hover i { transform: scale(1.12) rotate(-4deg); color: var(--accent-1); }
-        .nav-item.active { color: #fff; background: rgba(255,255,255,0.12); box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 6px 18px rgba(0,0,0,0.22); }
+        .nav-item.active { color: #fff; background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06)); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 6px 18px rgba(0,0,0,0.22); }
         .nav-item.active i { color: var(--accent-1); filter: drop-shadow(0 0 10px var(--accent-glow)); }
 
         #main-content {
@@ -184,13 +174,13 @@
         }
 
         .page-header { margin-bottom: 56px; position: relative; }
-        .page-header h1 { font-family: var(--font-display); font-size: 64px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.1; background: linear-gradient(to right, #ffffff, rgba(255,255,255,0.78)); -webkit-background-clip: text; color: transparent; }
+        .page-header h1 { font-family: var(--font-display); font-size: 64px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.1; background: linear-gradient(to right, #ffffff, rgba(255,255,255,0.8)); -webkit-background-clip: text; color: transparent; text-shadow: 0 8px 30px rgba(0,0,0,0.25); }
         .page-header p { font-size: 18px; color: var(--text-secondary); font-weight: 500; letter-spacing: -0.01em; }
         .section-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 56px 0 32px; display: flex; align-items: center; justify-content: space-between; }
 
         .search-container { position: relative; width: 100%; max-width: 560px; margin-top: 24px; }
-        .search-input { width: 100%; padding: 18px 24px 18px 56px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 20px; color: #fff; font-size: 16px; outline: none; backdrop-filter: blur(24px) saturate(170%); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
-        .search-input:focus { border-color: var(--accent-1); box-shadow: 0 0 25px var(--accent-glow); }
+        .search-input { width: 100%; padding: 18px 24px 18px 56px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 20px; color: #fff; font-size: 16px; outline: none; backdrop-filter: blur(24px) saturate(180%); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+        .search-input:focus { border-color: var(--accent-1); box-shadow: 0 0 28px var(--accent-glow); }
         .search-container i { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--text-secondary); }
 
         .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px; width: 100%; }
@@ -199,30 +189,32 @@
         .card:hover { transform: translate3d(0, -8px, 0); }
         .card:active { transform: scale3d(0.96, 0.96, 1); transition: transform 0.15s ease; }
         
-        .card-img-wrapper { position: relative; width: 100%; aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-float); background: #111; z-index: 2; border: 1px solid rgba(255,255,255,0.12); }
-        .card-img-wrapper::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); border-radius: 22px; pointer-events: none; }
+        .card-img-wrapper { position: relative; width: 100%; aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-float); background: #111; z-index: 2; border: 1px solid rgba(255,255,255,0.14); transition: box-shadow 0.35s ease; }
+        .card:hover .card-img-wrapper { box-shadow: 0 24px 50px rgba(0,0,0,0.5), 0 0 26px var(--accent-glow-2); }
+        .card.active .card-img-wrapper { box-shadow: 0 24px 55px rgba(0,0,0,0.55), 0 0 32px var(--accent-glow); border-color: rgba(255,255,255,0.28); }
+        .card-img-wrapper::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); border-radius: 22px; pointer-events: none; }
         .card-img-wrapper.is-circle { border-radius: 50%; }
         .card-img-wrapper.is-circle::after { border-radius: 50%; }
         .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-fluid); will-change: transform; }
         .card:hover .card-img { transform: scale3d(1.07, 1.07, 1); }
         
-        .card-play-btn { position: absolute; bottom: 16px; right: 16px; width: 52px; height: 52px; background: rgba(0,0,0,0.45); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.28); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); transition: transform 0.35s var(--ease-fluid), opacity 0.3s ease, background-color 0.25s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.5); z-index: 3; }
+        .card-play-btn { position: absolute; bottom: 16px; right: 16px; width: 52px; height: 52px; background: rgba(0,0,0,0.45); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); transition: transform 0.35s var(--ease-fluid), opacity 0.3s ease, background-color 0.25s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.5); z-index: 3; }
         .card-play-btn i { margin-left: 4px; }
         .card:hover .card-play-btn { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-        .card.active .card-play-btn { opacity: 1; transform: translate3d(0, 0, 0) scale(1); background: var(--accent-1); border-color: var(--accent-1); color: #000; box-shadow: 0 0 22px var(--accent-glow); }
+        .card.active .card-play-btn { opacity: 1; transform: translate3d(0, 0, 0) scale(1); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-color: rgba(255,255,255,0.45); color: #fff; box-shadow: 0 0 24px var(--accent-glow); }
         .card-play-btn:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; transform: scale(1.08) !important; }
 
         .card-info { padding: 0 4px; }
         .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); margin-bottom: 4px; }
         .card-subtitle { font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .card.active .card-title { color: var(--accent-1); text-shadow: 0 0 14px var(--accent-glow); }
-        .card-badge { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.8px; z-index: 3; border: 1px solid rgba(255,255,255,0.18); display: none; }
-        .card.active .card-badge.playing { display: block; background: var(--accent-1); color: #000; border-color: var(--accent-1); box-shadow: 0 0 18px var(--accent-glow); }
+        .card-badge { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.8px; z-index: 3; border: 1px solid rgba(255,255,255,0.25); display: none; }
+        .card.active .card-badge.playing { display: block; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 0 18px var(--accent-glow); }
 
         .track-list { display: flex; flex-direction: column; gap: 8px; width: 100%; padding-bottom: 40px;}
         .track-row { display: flex; align-items: center; gap: 24px; padding: 16px 24px; border-radius: 18px; cursor: pointer; transition: transform 0.25s var(--ease-fluid), background-color 0.25s ease; border: 1px solid transparent; background: transparent; }
-        .track-row:hover { background: var(--bg-glass-hover); transform: translate3d(8px, 0, 0); backdrop-filter: blur(12px); }
-        .track-row.active { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.16); box-shadow: var(--shadow-float); transform: translate3d(8px, 0, 0); backdrop-filter: blur(16px); }
+        .track-row:hover { background: var(--bg-glass-hover); transform: translate3d(8px, 0, 0); backdrop-filter: blur(14px); }
+        .track-row.active { background: linear-gradient(90deg, var(--glass-tint), rgba(255,255,255,0.08)); border-color: rgba(255,255,255,0.18); box-shadow: var(--shadow-float); transform: translate3d(8px, 0, 0); backdrop-filter: blur(18px); }
         .track-num { width: 32px; font-family: var(--font-display); font-size: 16px; color: var(--text-secondary); font-weight: 600; text-align: center; }
         .track-row.active .track-num { color: transparent; position: relative; }
         .track-row.active .track-num::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff"><rect x="4" y="10" width="4" height="14" rx="2" transform-origin="bottom"><animateTransform attributeName="transform" type="scale" values="1 0.3; 1 1; 1 0.3" dur="0.8s" repeatCount="indefinite"/></rect><rect x="10" y="4" width="4" height="20" rx="2" transform-origin="bottom"><animateTransform attributeName="transform" type="scale" values="1 1; 1 0.4; 1 1" dur="0.8s" repeatCount="indefinite"/></rect><rect x="16" y="12" width="4" height="12" rx="2" transform-origin="bottom"><animateTransform attributeName="transform" type="scale" values="1 0.5; 1 0.9; 1 0.5" dur="0.8s" repeatCount="indefinite"/></rect></svg>') no-repeat center; filter: drop-shadow(0 0 6px var(--accent-glow)); }
@@ -231,45 +223,45 @@
         .track-artist { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
         .track-row.active .track-title { color: var(--accent-1); text-shadow: 0 0 12px var(--accent-glow); }
 
-        .btn-back { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 100px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 48px; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease; backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); width: fit-content; }
-        .btn-back:hover { background: rgba(255,255,255,0.14); transform: translate3d(-6px, 0, 0); box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.22); }
+        .btn-back { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 100px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 48px; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease; backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); width: fit-content; }
+        .btn-back:hover { background: rgba(255,255,255,0.16); transform: translate3d(-6px, 0, 0); box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.26); }
 
         .hero-section { display: flex; align-items: flex-end; gap: 56px; margin-bottom: 64px; position: relative; }
-        .hero-img { width: 300px; height: 300px; border-radius: 26px; object-fit: cover; box-shadow: 0 30px 80px rgba(0,0,0,0.78), 0 0 45px var(--accent-glow); border: 1px solid rgba(255,255,255,0.16); transition: transform 0.4s var(--ease-fluid); }
+        .hero-img { width: 300px; height: 300px; border-radius: 26px; object-fit: cover; box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 55px var(--accent-glow), 0 0 85px var(--accent-glow-2); border: 1px solid rgba(255,255,255,0.2); transition: transform 0.4s var(--ease-fluid); }
         .hero-img:hover { transform: scale3d(1.02, 1.02, 1); }
         .hero-img.is-circle { border-radius: 50%; }
         .hero-meta { display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; z-index: 2; }
         .hero-label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-1); }
-        .hero-title { font-family: var(--font-display); font-size: 80px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; text-shadow: 0 10px 40px rgba(0,0,0,0.55); background: linear-gradient(to bottom right, #fff, rgba(255,255,255,0.75)); -webkit-background-clip: text; color: transparent; }
+        .hero-title { font-family: var(--font-display); font-size: 80px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; text-shadow: 0 10px 40px rgba(0,0,0,0.5); background: linear-gradient(to bottom right, #fff, rgba(255,255,255,0.82)); -webkit-background-clip: text; color: transparent; }
         .hero-subtitle { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--text-secondary); }
         .hero-stats { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-top: 8px; display: flex; align-items: center; gap: 12px;}
         .hero-actions { display: flex; gap: 16px; margin-top: 32px; }
-        .btn-primary { background: #fff; color: #000; font-family: var(--font-display); font-weight: 700; font-size: 16px; padding: 16px 48px; border-radius: 100px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease, box-shadow 0.3s ease; border: none; outline: none; box-shadow: 0 15px 35px var(--accent-glow); }
-        .btn-primary:hover { transform: translate3d(0, -4px, 0) scale(1.02); box-shadow: 0 20px 40px var(--accent-glow); background: var(--accent-1); }
+        .btn-primary { background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.9)); color: #000; font-family: var(--font-display); font-weight: 700; font-size: 16px; padding: 16px 48px; border-radius: 100px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background 0.25s ease, box-shadow 0.3s ease; border: none; outline: none; box-shadow: 0 15px 35px var(--accent-glow); }
+        .btn-primary:hover { transform: translate3d(0, -4px, 0) scale(1.02); box-shadow: 0 20px 45px var(--accent-glow), 0 0 30px var(--accent-glow-2); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; }
         .btn-primary:active { transform: scale(0.96); }
 
         /* ==================================================================
-           PERSISTENT BOTTOM PLAYER (GLASSY PILL)
+           PERSISTENT BOTTOM PLAYER (GLASSY PILL MULTICOLOR)
            ================================================================== */
         .player-wrapper { position: fixed; bottom: 32px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 50; pointer-events: none; padding: 0 32px; }
         .player-pill {
             pointer-events: auto; width: 100%; max-width: 1100px; height: var(--player-height);
-            background: linear-gradient(135deg, var(--glass-tint), var(--bg-glass-heavy));
-            backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%);
+            background: linear-gradient(125deg, var(--glass-tint), var(--bg-glass-heavy) 50%, var(--glass-tint-2));
+            backdrop-filter: blur(32px) saturate(200%); -webkit-backdrop-filter: blur(32px) saturate(200%);
             border: 1px solid var(--border-highlight); border-radius: 26px;
             display: flex; align-items: center; justify-content: space-between; padding: 12px 24px;
-            box-shadow: 0 28px 65px rgba(0,0,0,0.62), inset 0 1px 2px rgba(255,255,255,0.2);
+            box-shadow: 0 28px 65px rgba(0,0,0,0.58), 0 0 40px var(--glass-tint), inset 0 1px 2px rgba(255,255,255,0.22);
             transition: transform 0.35s var(--ease-fluid), border-color 0.3s ease, background 0.6s ease;
             position: relative; overflow: hidden; will-change: transform;
         }
-        .player-pill:hover { transform: translate3d(0, -4px, 0); border-color: rgba(255,255,255,0.28); }
+        .player-pill:hover { transform: translate3d(0, -4px, 0); border-color: rgba(255,255,255,0.32); }
         
         .progress-mini-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.08); overflow: hidden; }
-        .progress-mini-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); transform: scaleX(0); transform-origin: left center; will-change: transform; box-shadow: 0 0 14px var(--accent-glow); }
+        .progress-mini-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3)); transform: scaleX(0); transform-origin: left center; will-change: transform; box-shadow: 0 0 14px var(--accent-glow); }
 
         .player-info { display: flex; align-items: center; gap: 16px; width: 30%; cursor: pointer; transition: background-color 0.25s ease; padding: 6px; border-radius: 16px; }
-        .player-info:hover { background: rgba(255,255,255,0.1); }
-        .player-img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 20px rgba(0,0,0,0.4), 0 0 18px var(--accent-glow); transition: transform 0.4s var(--ease-fluid); border: 1px solid rgba(255,255,255,0.14); }
+        .player-info:hover { background: rgba(255,255,255,0.12); }
+        .player-img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 20px rgba(0,0,0,0.4), 0 0 18px var(--accent-glow); transition: transform 0.4s var(--ease-fluid); border: 1px solid rgba(255,255,255,0.18); }
         .player-info:hover .player-img { transform: scale(1.07) rotate(3deg); }
         .player-meta { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
         .player-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px;}
@@ -282,28 +274,28 @@
         .controls-buttons i { cursor: pointer; transition: transform 0.25s var(--ease-fluid), color 0.2s ease; }
         .controls-buttons i:hover { color: #fff; transform: scale(1.18); text-shadow: 0 0 15px rgba(255,255,255,0.5); }
         .controls-buttons i:active { transform: scale(0.92); }
-        .btn-play-circle { width: 52px; height: 52px; background: #fff; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease, box-shadow 0.25s ease; box-shadow: 0 10px 25px rgba(255,255,255,0.25); }
+        .btn-play-circle { width: 52px; height: 52px; background: #fff; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; box-shadow: 0 10px 25px rgba(255,255,255,0.25); }
         .btn-play-circle i { margin-left: 3px; }
-        .btn-play-circle:hover { transform: scale(1.1); background: var(--accent-1); box-shadow: 0 0 30px var(--accent-glow); }
+        .btn-play-circle:hover { transform: scale(1.1); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 0 30px var(--accent-glow); }
 
-        .scrubber-container { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 480px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums; }
-        .scrubber-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.16); border-radius: 4px; cursor: pointer; position: relative; transition: height 0.25s var(--ease-fluid), background-color 0.2s ease; overflow: visible; contain: layout style; }
-        .scrubber-bg:hover { height: 10px; background: rgba(255,255,255,0.26); }
-        .scrubber-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent-1), #fff); border-radius: 4px; position: relative; box-shadow: 0 0 14px var(--accent-glow); }
+        .scrubber-container { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 480px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.72); font-variant-numeric: tabular-nums; }
+        .scrubber-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.18); border-radius: 4px; cursor: pointer; position: relative; transition: height 0.25s var(--ease-fluid), background-color 0.2s ease; overflow: visible; contain: layout style; }
+        .scrubber-bg:hover { height: 10px; background: rgba(255,255,255,0.28); }
+        .scrubber-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2), #fff); border-radius: 4px; position: relative; box-shadow: 0 0 14px var(--accent-glow); }
         .scrubber-fill::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%) scale(0); width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform 0.25s var(--ease-fluid); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
         .scrubber-bg:hover .scrubber-fill::after { transform: translateY(-50%) scale(1); }
 
         .player-actions { display: flex; align-items: center; justify-content: flex-end; width: 30%; gap: 24px; color: var(--text-secondary); font-size: 22px; }
         .player-actions i { cursor: pointer; transition: transform 0.25s ease, color 0.2s ease; }
         .player-actions i:hover { color: #fff; transform: scale(1.1); }
-        .vol-slider { width: 100px; height: 6px; background: rgba(255,255,255,0.16); border-radius: 3px; cursor: pointer; transition: height 0.25s var(--ease-fluid); position: relative;}
-        .vol-slider:hover { height: 10px; background: rgba(255,255,255,0.26); }
-        .vol-fill { width: 75%; height: 100%; background: #fff; border-radius: 3px; box-shadow: 0 0 10px rgba(255,255,255,0.4);}
-        .btn-fullscreen { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease, border-color 0.25s ease; }
-        .btn-fullscreen:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: var(--accent-1); }
+        .vol-slider { width: 100px; height: 6px; background: rgba(255,255,255,0.18); border-radius: 3px; cursor: pointer; transition: height 0.25s var(--ease-fluid); position: relative;}
+        .vol-slider:hover { height: 10px; background: rgba(255,255,255,0.28); }
+        .vol-fill { width: 75%; height: 100%; background: linear-gradient(90deg, var(--accent-1), #fff); border-radius: 3px; box-shadow: 0 0 10px var(--accent-glow);}
+        .btn-fullscreen { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease, border-color 0.25s ease; }
+        .btn-fullscreen:hover { background: rgba(255,255,255,0.22); transform: scale(1.1); color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: var(--accent-1); }
 
         /* ==================================================================
-           FULLSCREEN NOW PLAYING (KAWARP + LETRAS LIMPIAS APPLE MUSIC)
+           FULLSCREEN NOW PLAYING (AURORA COLORIDA + LETRAS LIMPIAS)
            ================================================================== */
         #np-fs {
             position: fixed; inset: 0; z-index: 100;
@@ -319,20 +311,20 @@
         }
 
         .np-bg-wrap { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        .np-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 60% 45%, rgba(4, 4, 12, 0.16) 0%, rgba(4, 4, 12, 0.54) 100%); z-index: 2; }
+        .np-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 60% 45%, rgba(4, 4, 12, 0.12) 0%, rgba(4, 4, 12, 0.38) 100%); z-index: 2; }
 
         @media (min-width: 1025px) {
             .btn-collapse {
                 position: absolute; top: 40px; left: 40px; width: 44px; height: 44px;
-                background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); 
+                background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); 
                 backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
                 border-radius: 50%; cursor: pointer; z-index: 10;
                 display: flex; align-items: center; justify-content: center; font-size: 20px; 
-                color: rgba(255,255,255,0.75); transition: transform 0.3s var(--ease-fluid), opacity 0.3s ease, background-color 0.25s ease, border-color 0.25s ease; outline: none;
+                color: rgba(255,255,255,0.8); transition: transform 0.3s var(--ease-fluid), opacity 0.3s ease, background-color 0.25s ease, border-color 0.25s ease; outline: none;
                 opacity: 0;
             }
             #np-fs:hover .btn-collapse { opacity: 1; }
-            .btn-collapse:hover { color: #fff; background: rgba(255, 255, 255, 0.22); transform: scale(1.1); border-color: var(--accent-1); }
+            .btn-collapse:hover { color: #fff; background: rgba(255, 255, 255, 0.26); transform: scale(1.1); border-color: var(--accent-1); }
             .btn-collapse i { display: block; }
             .btn-collapse-mob { display: none; }
         }
@@ -364,11 +356,11 @@
             .np-art-wrap { 
                 width: min(560px, 36vw) !important; height: min(560px, 36vw) !important;
                 border-radius: 28px !important; 
-                box-shadow: 0 40px 100px rgba(0,0,0,0.72), 0 0 65px var(--accent-glow) !important; 
-                overflow: hidden; transition: transform 0.45s var(--ease-fluid); 
+                box-shadow: 0 36px 90px rgba(0,0,0,0.68), 0 0 65px var(--accent-glow), 0 0 95px var(--accent-glow-2) !important; 
+                overflow: hidden; transition: transform 0.45s var(--ease-fluid), box-shadow 0.6s ease; 
                 background: #111; cursor: pointer;
                 flex-shrink: 0;
-                border: 1px solid rgba(255, 255, 255, 0.14);
+                border: 1px solid rgba(255, 255, 255, 0.18);
                 will-change: transform;
             }
             .np-art-wrap:hover { transform: scale3d(1.02, 1.02, 1); }
@@ -378,7 +370,7 @@
 
             .np-track-info-center { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; margin-top: 28px !important; width: 100%;}
             .np-track-title { font-size: clamp(22px, 1.8vw, 28px) !important; font-weight: 800; color: #fff; letter-spacing: -0.015em; text-shadow: 0 4px 20px rgba(0,0,0,0.45); }
-            .np-track-artist { font-size: clamp(16px, 1.25vw, 20px) !important; color: rgba(255, 255, 255, 0.76); font-weight: 600; letter-spacing: -0.01em; }
+            .np-track-artist { font-size: clamp(16px, 1.25vw, 20px) !important; color: rgba(255, 255, 255, 0.8); font-weight: 600; letter-spacing: -0.01em; }
 
             .np-scrubber-group { 
                 display: flex; flex-direction: column; gap: 10px; width: 100%;
@@ -387,14 +379,14 @@
                 transition: opacity 0.3s var(--ease-fluid), transform 0.3s var(--ease-fluid);
                 pointer-events: none;
             }
-            .np-time-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; margin-bottom: 2px;}
+            .np-time-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.75); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; margin-bottom: 2px;}
             
             .np-progress-track {
-                width: 100%; height: 5px; background: rgba(255,255,255,0.18); border-radius: 100px; cursor: pointer; position: relative; transition: height 0.25s var(--ease-fluid); overflow: visible; contain: layout style;
+                width: 100%; height: 5px; background: rgba(255,255,255,0.2); border-radius: 100px; cursor: pointer; position: relative; transition: height 0.25s var(--ease-fluid); overflow: visible; contain: layout style;
             }
             .np-progress-track:hover { height: 8px; }
             .np-progress-fill {
-                width: 0%; height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent-1), #fff); position: relative; box-shadow: 0 0 16px var(--accent-glow);
+                width: 0%; height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent-1), var(--accent-2), #fff); position: relative; box-shadow: 0 0 16px var(--accent-glow);
             }
             .np-progress-fill::after {
                 content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%) scale(0); width: 14px; height: 14px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 16px var(--accent-glow); transition: transform 0.2s var(--ease-fluid);
@@ -518,8 +510,8 @@
             
             .mobile-nav {
                 display: flex; position: fixed; bottom: 0; left: 0; width: 100%; height: var(--nav-height-mob);
-                background: rgba(10, 10, 18, 0.72); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
-                border-top: 1px solid rgba(255,255,255,0.12); z-index: 60;
+                background: rgba(10, 10, 18, 0.72); backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
+                border-top: 1px solid rgba(255,255,255,0.14); z-index: 60;
                 justify-content: space-around; align-items: center; padding-bottom: env(safe-area-inset-bottom);
             }
             .nav-item-mob { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; }
@@ -528,7 +520,7 @@
             .nav-item-mob.active i { transform: scale(1.18) translate3d(0, -4px, 0); color: var(--accent-1); filter: drop-shadow(0 4px 10px var(--accent-glow)); }
 
             .player-wrapper { bottom: calc(var(--nav-height-mob) + 16px); padding: 0 16px; }
-            .player-pill { height: 72px; padding: 8px 20px 8px 8px; border-radius: 20px; background: linear-gradient(135deg, var(--glass-tint), rgba(14, 14, 24, 0.78)); }
+            .player-pill { height: 72px; padding: 8px 20px 8px 8px; border-radius: 20px; background: linear-gradient(125deg, var(--glass-tint), rgba(14, 14, 24, 0.74)); }
             .player-img { width: 56px; height: 56px; border-radius: 14px; }
             .player-controls, .player-actions { display: none; }
             .player-info { width: 75%; }
@@ -557,7 +549,7 @@
             }
             .np-left-pane { max-width: 100%; width: 100%; gap: 16px; flex: none; align-items: center; }
             .np-left-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
-            .np-art-wrap { width: 100%; max-width: 300px; height: 300px; aspect-ratio: 1; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px var(--accent-glow); }
+            .np-art-wrap { width: 100%; max-width: 300px; height: 300px; aspect-ratio: 1; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 36px var(--accent-glow); }
             .np-track-title { font-size: 24px; white-space: normal; line-height: 1.2; }
             .np-track-artist { font-size: 18px; }
             
@@ -593,9 +585,9 @@
 </head>
 <body>
 
-    <!-- FONDO FLUIDO KAWARP (BETTER LYRICS SHADERS / GLASSY MUSIC) -->
+    <!-- FONDO AURORA WEBGL COLORIDO -->
     <div id="ambient-bg">
-        <canvas id="bg-fluid-canvas" class="kawarp-canvas"></canvas>
+        <canvas id="bg-aurora-canvas" class="aurora-canvas"></canvas>
         <div class="ambient-overlay"></div>
     </div>
 
@@ -647,7 +639,7 @@
                 <div class="page-header">
                     <h1>Buscar</h1>
                     <div class="search-container">
-                        <input type="text" id="search-input" class="search-input" placeholder="Buscar artista, canción o sencillo..." autocomplete="off" spellcheck="false">
+                        <input type="text" id="search-input" class="search-input" placeholder="Buscar artista, álbum o canción..." autocomplete="off" spellcheck="false">
                         <i class="ph-bold ph-magnifying-glass"></i>
                     </div>
                 </div>
@@ -665,7 +657,7 @@
                 <div class="hero-section">
                     <img src="" id="det-album-img" class="hero-img" crossorigin="anonymous">
                     <div class="hero-meta">
-                        <span class="hero-label">Sencillo</span>
+                        <span class="hero-label" id="det-album-type">Álbum</span>
                         <h1 class="hero-title" id="det-album-title">Título</h1>
                         <h2 class="hero-subtitle" id="det-album-artist">Artista</h2>
                         <div class="hero-stats" id="det-album-info">2026 • 1 Canción</div>
@@ -711,7 +703,7 @@
             <div class="player-info" onclick="toggleNP()">
                 <img src="https://file.garden/at9scU_zRwyf0YlT/MODO%20OCULTO.jpg" id="player-img" class="player-img" crossorigin="anonymous">
                 <div class="player-meta">
-                    <div class="player-title"><span id="player-title">Modo Oculto</span> <div class="ai-badge">Single</div></div>
+                    <div class="player-title"><span id="player-title">Modo Oculto</span> <div class="ai-badge" id="player-badge">Single</div></div>
                     <div class="player-artist" id="player-artist">Yan Block</div>
                 </div>
             </div>
@@ -744,7 +736,7 @@
     <!-- OVERLAY FULLSCREEN NOW PLAYING -->
     <div id="np-fs">
         <div class="np-bg-wrap">
-            <canvas id="np-fluid-canvas" class="kawarp-canvas"></canvas>
+            <canvas id="np-aurora-canvas" class="aurora-canvas"></canvas>
             <div class="np-overlay"></div>
         </div>
         
@@ -777,11 +769,11 @@
                     </div>
 
                     <div class="np-main-controls">
-                        <i class="ph-bold ph-shuffle" style="font-size: 20px; color: rgba(255,255,255,0.5);"></i>
+                        <i class="ph-bold ph-shuffle" style="font-size: 20px; color: rgba(255,255,255,0.55);"></i>
                         <i class="ph-fill ph-skip-back" onclick="prevSong()" style="font-size: 38px;"></i>
                         <i class="ph-fill ph-play" id="icon-play-np" onclick="togglePlay()" style="font-size: 48px;"></i>
                         <i class="ph-fill ph-skip-forward" onclick="nextSong()" style="font-size: 38px;"></i>
-                        <i class="ph-bold ph-repeat" style="font-size: 20px; color: rgba(255,255,255,0.5);"></i>
+                        <i class="ph-bold ph-repeat" style="font-size: 20px; color: rgba(255,255,255,0.55);"></i>
                     </div>
                 </div>
             </div>
@@ -797,7 +789,7 @@
 
     <script>
         /* ==================================================================
-           CATÁLOGO DE MÚSICA (MODO OCULTO + EN TUS SUEÑOS)
+           CATÁLOGO DE MÚSICA
            ================================================================== */
         const MODO_OCULTO_COVER = "https://file.garden/at9scU_zRwyf0YlT/MODO%20OCULTO.jpg";
         const MODO_OCULTO_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/Yan%20Block%20-%20Modo%20Oculto%20(Video%20Oficial)%20-%20Yan%20Block%20(youtube).mp3";
@@ -807,20 +799,34 @@
         const EN_TUS_SUENOS_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/En%20Tus%20Sue%C3%B1os_spotdown.org.mp3";
         const EN_TUS_SUENOS_LRC   = "https://file.garden/at9scU_zRwyf0YlT/Arc%C3%A1ngel%20%26%20Yan%20Block%20-%20En%20Tus%20Suen%CC%83os.ttml";
 
+        const LA_OLD_SKUL_COVER = "https://file.garden/at9scU_zRwyf0YlT/La%20Old%20Skul.jpg";
+        const LA_OLD_SKUL_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/La%20Old%20Skul_spotdown.org.mp3";
+        const LA_OLD_SKUL_LRC   = "https://file.garden/at9scU_zRwyf0YlT/Rauw%20Alejandro%20-%20La%20Old%20Skul.ttml";
+
         const albumsData = [
             { 
                 id: "modo-oculto-single", 
                 title: "Modo Oculto", 
                 artist: "Yan Block", 
                 cover: MODO_OCULTO_COVER, 
-                year: "2026" 
+                year: "2026",
+                type: "Sencillo"
             },
             { 
                 id: "en-tus-suenos-single", 
                 title: "En Tus Sueños", 
                 artist: "Arcángel & Yan Block", 
                 cover: EN_TUS_SUENOS_COVER, 
-                year: "2026" 
+                year: "2026",
+                type: "Sencillo"
+            },
+            { 
+                id: "vice-versa", 
+                title: "VICE VERSA", 
+                artist: "Rauw Alejandro", 
+                cover: LA_OLD_SKUL_COVER, 
+                year: "2021",
+                type: "Álbum"
             }
         ];
 
@@ -832,8 +838,8 @@
                 lrc: MODO_OCULTO_LRC,
                 cover: MODO_OCULTO_COVER,
                 album: "modo-oculto-single",
-                trackNum: 1,
-                coverLoaded: true
+                badge: "Single",
+                trackNum: 1
             },
             { 
                 title: "En Tus Sueños", 
@@ -842,68 +848,239 @@
                 lrc: EN_TUS_SUENOS_LRC,
                 cover: EN_TUS_SUENOS_COVER,
                 album: "en-tus-suenos-single",
-                trackNum: 1,
-                coverLoaded: true
+                badge: "Single",
+                trackNum: 1
+            },
+            { 
+                title: "La Old Skul", 
+                artist: "Rauw Alejandro", 
+                url: LA_OLD_SKUL_AUDIO, 
+                lrc: LA_OLD_SKUL_LRC,
+                cover: LA_OLD_SKUL_COVER,
+                album: "vice-versa",
+                badge: "VICE VERSA",
+                trackNum: 1
             }
         ];
 
         const artistsData = [
-            { 
-                name: "Yan Block", 
-                img: MODO_OCULTO_COVER 
-            },
-            { 
-                name: "Arcángel", 
-                img: EN_TUS_SUENOS_COVER 
-            }
+            { name: "Yan Block", img: MODO_OCULTO_COVER },
+            { name: "Arcángel", img: EN_TUS_SUENOS_COVER },
+            { name: "Rauw Alejandro", img: LA_OLD_SKUL_COVER }
         ];
 
         /* ==================================================================
-           MOTOR KAWARP DE GLASSY-MUSIC-NANKILL + RESPALDO FLUIDO + COLORES
+           NUEVO MOTOR SHADER WEBGL VIVID AURORA (PROPIO, COLORIDO Y FLUIDO)
            ================================================================== */
-        const KAWARP_BASE_OPTIONS = {
-            warpIntensity: 1.0,
-            blurPasses: 10,
-            animationSpeed: 0.95,
-            transitionDuration: 1100,
-            saturation: 1.55,
-            tintColor: [0.08, 0.08, 0.14],
-            tintIntensity: 0.16,
-            dithering: 0.008,
-            scale: 1.05
-        };
-
-        let bgKawarp = null;
-        let npKawarp = null;
-        let usingFallback2D = false;
-
-        // Estado del respaldo 2D por si WebGL o CDN fallaran
-        let bgFallback2D = null;
-        let npFallback2D = null;
         let currentPalette = {
             c1: { r: 0, g: 229, b: 255 },
-            c2: { r: 157, g: 0, b: 255 },
-            c3: { r: 255, g: 0, b: 128 },
-            c4: { r: 20, g: 30, b: 80 },
-            bg: "#07070e"
+            c2: { r: 157, g: 78, b: 221 },
+            c3: { r: 255, g: 46, b: 147 },
+            c4: { r: 56, g: 189, b: 248 },
+            bg: { r: 14, g: 16, b: 38 }
         };
         let targetPalette = {
             c1: { ...currentPalette.c1 },
             c2: { ...currentPalette.c2 },
             c3: { ...currentPalette.c3 },
             c4: { ...currentPalette.c4 },
-            bg: currentPalette.bg
+            bg: { ...currentPalette.bg }
         };
         let paletteAnimating = false;
 
-        // Envolvente reactiva al ritmo (Beat attack & release estilo Better Lyrics Shaders)
-        let beatEnvelope = 0;
-        let lastKawarpSpeed = 0.95;
-        let lastKawarpScale = 1.05;
-        let currentCoverUrl = "";
-        let currentSongTitle = "";
+        const AURORA_VERT = `
+            attribute vec2 a_pos;
+            varying vec2 v_uv;
+            void main() {
+                v_uv = a_pos * 0.5 + 0.5;
+                gl_Position = vec4(a_pos, 0.0, 1.0);
+            }
+        `;
 
-        class FallbackFluid2DEngine {
+        const AURORA_FRAG = `
+            precision highp float;
+            varying vec2 v_uv;
+            uniform float u_time;
+            uniform float u_aspect;
+            uniform float u_energy;
+            uniform vec3 u_c1;
+            uniform vec3 u_c2;
+            uniform vec3 u_c3;
+            uniform vec3 u_c4;
+            uniform vec3 u_bg;
+
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+            float snoise(vec2 v) {
+                const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                vec2 i  = floor(v + dot(v, C.yy));
+                vec2 x0 = v - i + dot(i, C.xx);
+                vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                vec4 x12 = x0.xyxy + C.xxzz;
+                x12.xy -= i1;
+                i = mod289(i);
+                vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+                vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+                m = m * m;
+                m = m * m;
+                vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                vec3 h = abs(x) - 0.5;
+                vec3 ox = floor(x + 0.5);
+                vec3 a0 = x - ox;
+                m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+                vec3 g;
+                g.x = a0.x * x0.x + h.x * x0.y;
+                g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                return 130.0 * dot(m, g);
+            }
+
+            void main() {
+                float t = u_time;
+                vec2 p = (v_uv - 0.5) * vec2(u_aspect, 1.0) * (1.35 - u_energy * 0.08);
+
+                // Plegado líquido doble (Domain Warping orgánico)
+                vec2 q = vec2(
+                    snoise(p * 1.05 + vec2(t * 0.13, t * 0.08)),
+                    snoise(p * 1.05 + vec2(-t * 0.10, t * 0.14) + vec2(5.2, 1.3))
+                );
+                vec2 r = vec2(
+                    snoise(p * 1.30 + 1.35 * q + vec2(t * 0.16, -t * 0.11) + vec2(1.7, 9.2)),
+                    snoise(p * 1.30 + 1.35 * q + vec2(-t * 0.14, t * 0.12) + vec2(8.3, 2.8))
+                );
+                float f = snoise(p * 1.10 + 1.30 * r + vec2(t * 0.06));
+
+                // 4 focos de color vivos en órbita fluida
+                vec2 o1 = vec2(sin(t * 0.37) * 0.46, cos(t * 0.29) * 0.40);
+                vec2 o2 = vec2(cos(t * 0.31 + 2.1) * 0.50, sin(t * 0.41 + 1.1) * 0.44);
+                vec2 o3 = vec2(sin(t * 0.27 + 4.2) * 0.48, cos(t * 0.35 + 3.4) * 0.46);
+                vec2 o4 = vec2(cos(t * 0.43 + 5.1) * 0.45, sin(t * 0.24 + 2.7) * 0.38);
+
+                vec2 wp = p + r * 0.36 + q * 0.20;
+
+                float w1 = exp(-1.85 * dot(wp - o1, wp - o1));
+                float w2 = exp(-1.75 * dot(wp - o2, wp - o2));
+                float w3 = exp(-1.65 * dot(wp - o3, wp - o3));
+                float w4 = exp(-1.85 * dot(wp - o4, wp - o4));
+
+                float ribbon = smoothstep(-0.25, 0.85, f * 0.6 + 0.4 * sin(wp.x * 2.4 + wp.y * 2.0 + t * 0.38));
+                float auroraGlow = pow(clamp(0.5 + 0.5 * snoise(wp * 1.75 - vec2(t * 0.20)), 0.0, 1.0), 2.0);
+
+                // Base cromática rica (nunca negro muerto)
+                vec3 col = u_bg;
+                col = mix(col, u_c1, clamp(w1 * 0.96, 0.0, 1.0));
+                col = mix(col, u_c2, clamp(w2 * 0.92, 0.0, 1.0));
+                col = mix(col, u_c3, clamp(w3 * 0.88, 0.0, 1.0));
+                col = mix(col, u_c4, clamp(w4 * 0.84, 0.0, 1.0));
+
+                // Brillo luminoso de ondas aurora sobre crestas fluidas
+                vec3 bloomColor = mix(u_c1, u_c2, ribbon);
+                bloomColor = mix(bloomColor, u_c3, auroraGlow * 0.68);
+                col += bloomColor * (0.28 + u_energy * 0.24) * (ribbon * 0.65 + auroraGlow * 0.55);
+
+                // Realce cromático + mapeo fílmico suave para colores vivos sin quemarse
+                float luma = dot(col, vec3(0.299, 0.587, 0.114));
+                col = mix(vec3(luma), col, 1.24);
+                col = col / (1.0 + col * 0.26);
+
+                // Viñeta suave
+                float vig = 1.0 - smoothstep(0.45, 1.38, length(v_uv - 0.5) * 1.32);
+                col *= (0.76 + 0.24 * vig);
+
+                // Dithering fino anti-bandas
+                float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * (1.5 / 255.0);
+                col += dither;
+
+                gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+            }
+        `;
+
+        class VividAuroraWebGLEngine {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.gl = null;
+                this.ok = false;
+                if (!this.canvas) return;
+
+                const gl = this.canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false }) ||
+                           this.canvas.getContext('experimental-webgl', { alpha: false, antialias: false });
+                if (!gl) return;
+
+                this.gl = gl;
+                const vs = this.compileShader(gl.VERTEX_SHADER, AURORA_VERT);
+                const fs = this.compileShader(gl.FRAGMENT_SHADER, AURORA_FRAG);
+                if (!vs || !fs) return;
+
+                const prog = gl.createProgram();
+                gl.attachShader(prog, vs);
+                gl.attachShader(prog, fs);
+                gl.linkProgram(prog);
+                if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+                this.program = prog;
+                gl.useProgram(prog);
+
+                const buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+                const loc = gl.getAttribLocation(prog, 'a_pos');
+                gl.enableVertexAttribArray(loc);
+                gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+                this.uTime = gl.getUniformLocation(prog, 'u_time');
+                this.uAspect = gl.getUniformLocation(prog, 'u_aspect');
+                this.uEnergy = gl.getUniformLocation(prog, 'u_energy');
+                this.uC1 = gl.getUniformLocation(prog, 'u_c1');
+                this.uC2 = gl.getUniformLocation(prog, 'u_c2');
+                this.uC3 = gl.getUniformLocation(prog, 'u_c3');
+                this.uC4 = gl.getUniformLocation(prog, 'u_c4');
+                this.uBg = gl.getUniformLocation(prog, 'u_bg');
+
+                this.ok = true;
+                this.resize();
+            }
+
+            compileShader(type, src) {
+                const s = this.gl.createShader(type);
+                this.gl.shaderSource(s, src);
+                this.gl.compileShader(s);
+                if (!this.gl.getShaderParameter(s, this.gl.COMPILE_STATUS)) {
+                    console.warn(this.gl.getShaderInfoLog(s));
+                    return null;
+                }
+                return s;
+            }
+
+            resize() {
+                if (!this.ok) return;
+                const scale = 0.45; // Fluido orgánico suave sin exigir exceso de GPU
+                const w = Math.max(240, Math.floor(window.innerWidth * scale));
+                const h = Math.max(240, Math.floor(window.innerHeight * scale));
+                if (this.canvas.width !== w || this.canvas.height !== h) {
+                    this.canvas.width = w;
+                    this.canvas.height = h;
+                    this.gl.viewport(0, 0, w, h);
+                }
+            }
+
+            render(timeSec, energy) {
+                if (!this.ok) return;
+                const gl = this.gl;
+                gl.useProgram(this.program);
+                gl.uniform1f(this.uTime, timeSec);
+                gl.uniform1f(this.uAspect, Math.max(0.5, window.innerWidth / Math.max(1, window.innerHeight)));
+                gl.uniform1f(this.uEnergy, energy);
+                gl.uniform3f(this.uC1, currentPalette.c1.r / 255, currentPalette.c1.g / 255, currentPalette.c1.b / 255);
+                gl.uniform3f(this.uC2, currentPalette.c2.r / 255, currentPalette.c2.g / 255, currentPalette.c2.b / 255);
+                gl.uniform3f(this.uC3, currentPalette.c3.r / 255, currentPalette.c3.g / 255, currentPalette.c3.b / 255);
+                gl.uniform3f(this.uC4, currentPalette.c4.r / 255, currentPalette.c4.g / 255, currentPalette.c4.b / 255);
+                gl.uniform3f(this.uBg, currentPalette.bg.r / 255, currentPalette.bg.g / 255, currentPalette.bg.b / 255);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            }
+        }
+
+        class FallbackAurora2DEngine {
             constructor(canvasId) {
                 this.canvas = document.getElementById(canvasId);
                 if (!this.canvas) return;
@@ -913,16 +1090,12 @@
                 this.height = 180;
                 this.canvas.width = this.width;
                 this.canvas.height = this.height;
-                this.time = Math.random() * 10;
-
                 this.orbs = [
-                    { x: 0.25, y: 0.25, r: 0.55, colorKey: 'c1', speed: 0.85, phase: 0 },
+                    { x: 0.25, y: 0.25, r: 0.56, colorKey: 'c1', speed: 0.85, phase: 0 },
                     { x: 0.75, y: 0.35, r: 0.60, colorKey: 'c2', speed: 0.65, phase: 2.1 },
                     { x: 0.45, y: 0.80, r: 0.62, colorKey: 'c3', speed: 0.75, phase: 4.2 },
-                    { x: 0.80, y: 0.85, r: 0.50, colorKey: 'c1', speed: 0.90, phase: 1.5 },
-                    { x: 0.15, y: 0.75, r: 0.52, colorKey: 'c4', speed: 0.60, phase: 3.3 }
+                    { x: 0.80, y: 0.85, r: 0.52, colorKey: 'c4', speed: 0.90, phase: 1.5 }
                 ];
-
                 this.sprites = {};
                 this.rebuildSprites();
             }
@@ -938,122 +1111,63 @@
                     const sc = this.sprites[key];
                     const sctx = sc.getContext('2d');
                     sctx.clearRect(0, 0, size, size);
-
                     const col = currentPalette[key];
                     const r = Math.round(col.r), g = Math.round(col.g), b = Math.round(col.b);
                     const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
-                    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.88)`);
-                    grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.44)`);
-                    grad.addColorStop(0.8, `rgba(${r}, ${g}, ${b}, 0.1)`);
+                    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.9)`);
+                    grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, 0.45)`);
                     grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-
                     sctx.fillStyle = grad;
                     sctx.fillRect(0, 0, size, size);
                 });
             }
 
-            render(audioEnergy = 0, dtFactor = 1) {
+            render(timeSec, energy) {
                 if (!this.ctx) return;
-                this.time += (0.008 + audioEnergy * 0.015) * dtFactor;
                 const ctx = this.ctx;
+                const bg = currentPalette.bg;
                 ctx.globalCompositeOperation = 'source-over';
-                ctx.fillStyle = currentPalette.bg;
+                ctx.fillStyle = `rgb(${Math.round(bg.r)}, ${Math.round(bg.g)}, ${Math.round(bg.b)})`;
                 ctx.fillRect(0, 0, this.width, this.height);
                 ctx.globalCompositeOperation = 'screen';
 
-                const audioScale = 1 + (audioEnergy * 0.24);
+                const scale = 1 + energy * 0.24;
                 for (let i = 0; i < this.orbs.length; i++) {
                     const orb = this.orbs[i];
-                    const t = this.time * orb.speed + orb.phase;
+                    const t = timeSec * 0.45 * orb.speed + orb.phase;
                     const cx = (orb.x + Math.sin(t) * 0.17) * this.width;
                     const cy = (orb.y + Math.cos(t * 0.82) * 0.17) * this.height;
-                    const radius = 180 * orb.r * audioScale;
-                    const sprite = this.sprites[orb.colorKey];
-                    if (sprite) ctx.drawImage(sprite, cx - radius, cy - radius, radius * 2, radius * 2);
+                    const rad = 180 * orb.r * scale;
+                    const sp = this.sprites[orb.colorKey];
+                    if (sp) ctx.drawImage(sp, cx - rad, cy - rad, rad * 2, rad * 2);
                 }
             }
         }
 
-        async function initKawarpEngines() {
-            const timeout = new Promise(res => setTimeout(() => res(null), 4000));
-            const KawarpCtor = await Promise.race([window.__KawarpReady, timeout]);
+        let bgAurora = null;
+        let npAurora = null;
+        let usingFallback2D = false;
+        let auroraTime = 0;
+        let beatEnvelope = 0;
 
-            if (KawarpCtor) {
-                try {
-                    const bgCanvas = document.getElementById('bg-fluid-canvas');
-                    const npCanvas = document.getElementById('np-fluid-canvas');
-                    bgKawarp = new KawarpCtor(bgCanvas, { ...KAWARP_BASE_OPTIONS });
-                    npKawarp = new KawarpCtor(npCanvas, { ...KAWARP_BASE_OPTIONS });
+        function initAuroraEngines() {
+            bgAurora = new VividAuroraWebGLEngine('bg-aurora-canvas');
+            npAurora = new VividAuroraWebGLEngine('np-aurora-canvas');
 
-                    syncKawarpPlaybackState();
-                    if (currentCoverUrl) {
-                        await loadCoverIntoKawarp(currentCoverUrl, currentSongTitle);
-                    }
-                    window.addEventListener('resize', () => {
-                        if (isNPOpen && npKawarp) npKawarp.resize();
-                        else if (bgKawarp) bgKawarp.resize();
-                    });
-                    return;
-                } catch (err) {
-                    console.warn("WebGL Kawarp unavailable, activating 2D Fluid Fallback:", err);
-                }
-            }
-
-            // Respaldo automático si WebGL o CDN fallan
-            usingFallback2D = true;
-            bgFallback2D = new FallbackFluid2DEngine('bg-fluid-canvas');
-            npFallback2D = new FallbackFluid2DEngine('np-fluid-canvas');
-        }
-
-        function getSignatureGradientStrings(songTitle = '') {
-            if (normalizeStr(songTitle).includes('suenos')) {
-                return ['#7c3aed', '#ec4899', '#2563eb', '#120826'];
-            }
-            return ['#00e5ff', '#8b5cf6', '#ec4899', '#070b1e'];
-        }
-
-        async function loadCoverIntoKawarp(coverUrl, songTitle) {
-            currentCoverUrl = coverUrl;
-            currentSongTitle = songTitle;
-
-            const targets = [bgKawarp, npKawarp].filter(Boolean);
-            if (!targets.length) return;
-
-            for (const kw of targets) {
-                try {
-                    await kw.loadImage(coverUrl);
-                } catch (err) {
-                    try {
-                        await kw.loadGradient(getSignatureGradientStrings(songTitle), 135);
-                    } catch (e2) {}
-                }
-            }
-        }
-
-        function syncKawarpPlaybackState() {
-            if (usingFallback2D) return;
-            if (document.hidden) {
-                if (bgKawarp) bgKawarp.stop();
-                if (npKawarp) npKawarp.stop();
-                return;
-            }
-            if (isNPOpen) {
-                if (bgKawarp) bgKawarp.stop();
-                if (npKawarp) {
-                    npKawarp.resize();
-                    npKawarp.start();
-                }
+            if (!bgAurora.ok || !npAurora.ok) {
+                usingFallback2D = true;
+                bgAurora = new FallbackAurora2DEngine('bg-aurora-canvas');
+                npAurora = new FallbackAurora2DEngine('np-aurora-canvas');
             } else {
-                if (npKawarp) npKawarp.stop();
-                if (bgKawarp) {
-                    bgKawarp.resize();
-                    bgKawarp.start();
-                }
+                window.addEventListener('resize', () => {
+                    bgAurora.resize();
+                    npAurora.resize();
+                });
             }
         }
 
         /* ==================================================================
-           EXTRACCIÓN DE COLORES VIVOS (ESTILO ALBUM COLOR THEME)
+           EXTRACTOR DE PALETA MULTICOLOR INTELIGENTE (HUE BUCKETS)
            ================================================================== */
         function rgbToHsl(r, g, b) {
             r /= 255; g /= 255; b /= 255;
@@ -1095,11 +1209,16 @@
             };
         }
 
-        function clampVividAccent(rgb, shiftHue = 0) {
+        function makeLuminousColor(rgb, hueShift = 0, minSat = 0.76, targetL = 0.58) {
             const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
-            const vividS = Math.min(0.95, Math.max(0.72, hsl.s * 1.25));
-            const vividL = Math.min(0.68, Math.max(0.54, hsl.l));
-            return hslToRgb(hsl.h + shiftHue, vividS, vividL);
+            const s = Math.min(0.96, Math.max(minSat, hsl.s * 1.32));
+            const l = Math.min(0.66, Math.max(0.46, (hsl.l + targetL) * 0.5));
+            return hslToRgb(hsl.h + hueShift, s, l);
+        }
+
+        function hueDistance(h1, h2) {
+            const d = Math.abs(h1 - h2);
+            return Math.min(d, 360 - d);
         }
 
         function extractDynamicPaletteFromImage(imgUrl, songTitle = '') {
@@ -1111,45 +1230,52 @@
                 try {
                     const canvas = document.createElement('canvas');
                     const ctx = canvas.getContext('2d');
-                    canvas.width = 48;
-                    canvas.height = 48;
-                    ctx.drawImage(img, 0, 0, 48, 48);
-                    const imgData = ctx.getImageData(0, 0, 48, 48).data;
+                    canvas.width = 64;
+                    canvas.height = 64;
+                    ctx.drawImage(img, 0, 0, 64, 64);
+                    const data = ctx.getImageData(0, 0, 64, 64).data;
 
-                    let candidates = [];
-                    for (let i = 0; i < imgData.length; i += 16) {
-                        const r = imgData[i], g = imgData[i+1], b = imgData[i+2];
+                    // Agrupar en 12 sectores cromáticos de 30° cada uno
+                    const buckets = Array.from({ length: 12 }, () => ({ count: 0, bestScore: -1, bestRgb: null, hue: 0 }));
+
+                    for (let i = 0; i < data.length; i += 12) {
+                        const r = data[i], g = data[i+1], b = data[i+2];
                         const hsl = rgbToHsl(r, g, b);
-                        if (hsl.l > 0.14 && hsl.l < 0.86 && hsl.s > 0.22) {
-                            const score = hsl.s * (1 - Math.abs(hsl.l - 0.52) * 1.35);
-                            candidates.push({ r, g, b, h: hsl.h, s: hsl.s, l: hsl.l, score });
+                        if (hsl.l > 0.12 && hsl.l < 0.88 && hsl.s > 0.20) {
+                            const bin = Math.floor(hsl.h / 30) % 12;
+                            const score = hsl.s * (1.0 - Math.abs(hsl.l - 0.54) * 1.25);
+                            buckets[bin].count++;
+                            if (score > buckets[bin].bestScore) {
+                                buckets[bin].bestScore = score;
+                                buckets[bin].bestRgb = { r, g, b };
+                                buckets[bin].hue = hsl.h;
+                            }
                         }
                     }
 
-                    if (candidates.length >= 2) {
-                        candidates.sort((a, b) => b.score - a.score);
-                        const primaryRaw = candidates[0];
-                        const primary = clampVividAccent(primaryRaw);
+                    const valid = buckets
+                        .filter(b => b.bestRgb !== null)
+                        .map(b => ({ ...b, rank: b.bestScore * Math.pow(b.count, 0.35) }))
+                        .sort((a, b) => b.rank - a.rank);
 
-                        // Buscar un segundo color vivo con separación cromática >= 35°
-                        let secondaryRaw = candidates.find(c => {
-                            const diff = Math.abs(c.h - primaryRaw.h);
-                            return Math.min(diff, 360 - diff) >= 35;
-                        });
-                        const secondary = secondaryRaw
-                            ? clampVividAccent(secondaryRaw)
-                            : clampVividAccent(primaryRaw, 42);
+                    if (valid.length >= 1) {
+                        const picked = [valid[0]];
+                        for (let i = 1; i < valid.length && picked.length < 4; i++) {
+                            if (picked.every(p => hueDistance(p.hue, valid[i].hue) >= 28)) {
+                                picked.push(valid[i]);
+                            }
+                        }
 
-                        const tertiary = candidates[Math.floor(candidates.length * 0.75)] || secondary;
-                        targetPalette.c1 = primary;
-                        targetPalette.c2 = secondary;
-                        targetPalette.c3 = clampVividAccent(tertiary);
-                        targetPalette.c4 = {
-                            r: Math.round(secondary.r * 0.22),
-                            g: Math.round(secondary.g * 0.22),
-                            b: Math.round(secondary.b * 0.36)
-                        };
-                        targetPalette.bg = `rgb(${Math.round(primary.r * 0.06)}, ${Math.round(primary.g * 0.06)}, ${Math.round(primary.b * 0.09)})`;
+                        const p0 = picked[0].bestRgb;
+                        const c1 = makeLuminousColor(p0, 0, 0.80, 0.58);
+                        const c2 = picked[1] ? makeLuminousColor(picked[1].bestRgb, 0, 0.78, 0.56) : makeLuminousColor(p0, 38, 0.82, 0.55);
+                        const c3 = picked[2] ? makeLuminousColor(picked[2].bestRgb, 0, 0.76, 0.54) : makeLuminousColor(p0, -45, 0.78, 0.54);
+                        const c4 = picked[3] ? makeLuminousColor(picked[3].bestRgb, 0, 0.72, 0.52) : makeLuminousColor(p0, 155, 0.74, 0.50);
+
+                        const bgHsl = rgbToHsl(c2.r, c2.g, c2.b);
+                        const bg = hslToRgb(bgHsl.h, 0.55, 0.08);
+
+                        targetPalette = { c1, c2, c3, c4, bg };
                         paletteAnimating = true;
                         applyPaletteToUI();
                         return;
@@ -1162,21 +1288,31 @@
         }
 
         function setSignaturePaletteForSong(songTitle = '') {
-            if (normalizeStr(songTitle).includes('suenos')) {
+            const norm = normalizeStr(songTitle);
+            if (norm.includes('old skul')) {
+                // Paleta icónica colorida estilo VICE VERSA (Rauw Alejandro)
                 targetPalette = {
-                    c1: { r: 150, g: 95, b: 255 },
-                    c2: { r: 255, g: 65, b: 145 },
+                    c1: { r: 0, g: 212, b: 255 },    // Azul cielo neón
+                    c2: { r: 255, g: 77, b: 141 },   // Rosa coral vibrante
+                    c3: { r: 46, g: 229, b: 157 },   // Turquesa menta
+                    c4: { r: 142, g: 84, b: 233 },   // Violeta iridiscente
+                    bg: { r: 10, g: 18, b: 36 }
+                };
+            } else if (norm.includes('suenos')) {
+                targetPalette = {
+                    c1: { r: 168, g: 85, b: 247 },
+                    c2: { r: 244, g: 63, b: 94 },
                     c3: { r: 56, g: 189, b: 248 },
-                    c4: { r: 18, g: 12, b: 42 },
-                    bg: "#090714"
+                    c4: { r: 79, g: 70, b: 229 },
+                    bg: { r: 14, g: 10, b: 32 }
                 };
             } else {
                 targetPalette = {
                     c1: { r: 0, g: 229, b: 255 },
-                    c2: { r: 157, g: 78, b: 255 },
+                    c2: { r: 157, g: 78, b: 221 },
                     c3: { r: 255, g: 46, b: 147 },
-                    c4: { r: 10, g: 18, b: 45 },
-                    bg: "#070710"
+                    c4: { r: 37, g: 99, b: 235 },
+                    bg: { r: 10, g: 14, b: 32 }
                 };
             }
             paletteAnimating = true;
@@ -1185,39 +1321,34 @@
 
         function applyPaletteToUI() {
             const root = document.documentElement;
-            const c1 = targetPalette.c1;
-            const c2 = targetPalette.c2;
+            const { c1, c2, c3, bg } = targetPalette;
 
             root.style.setProperty('--accent-1', `rgb(${c1.r}, ${c1.g}, ${c1.b})`);
             root.style.setProperty('--accent-2', `rgb(${c2.r}, ${c2.g}, ${c2.b})`);
-            root.style.setProperty('--accent-glow', `rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.42)`);
-            root.style.setProperty('--glass-tint', `rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.09)`);
-            root.style.setProperty('--bg-deep', targetPalette.bg);
-
-            // Actualizar tinte oscuro de Kawarp para armonizar sombras con el color de la portada
-            const tintArr = [
-                Math.min(0.24, (c2.r / 255) * 0.16 + 0.04),
-                Math.min(0.24, (c2.g / 255) * 0.16 + 0.04),
-                Math.min(0.28, (c2.b / 255) * 0.22 + 0.06)
-            ];
-            if (bgKawarp && typeof bgKawarp.setOptions === 'function') bgKawarp.setOptions({ tintColor: tintArr });
-            if (npKawarp && typeof npKawarp.setOptions === 'function') npKawarp.setOptions({ tintColor: tintArr });
+            root.style.setProperty('--accent-3', `rgb(${c3.r}, ${c3.g}, ${c3.b})`);
+            root.style.setProperty('--accent-glow', `rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.45)`);
+            root.style.setProperty('--accent-glow-2', `rgba(${c2.r}, ${c2.g}, ${c2.b}, 0.35)`);
+            root.style.setProperty('--glass-tint', `rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.10)`);
+            root.style.setProperty('--glass-tint-2', `rgba(${c2.r}, ${c2.g}, ${c2.b}, 0.10)`);
+            root.style.setProperty('--bg-deep', `rgb(${bg.r}, ${bg.g}, ${bg.b})`);
         }
 
-        function interpolatePalette() {
-            if (!paletteAnimating || !usingFallback2D) return;
+        function interpolatePalette(dtFactor = 1) {
+            if (!paletteAnimating) return;
+            const step = Math.min(0.25, 0.055 * dtFactor);
             let maxDiff = 0;
-            ['c1', 'c2', 'c3', 'c4'].forEach(k => {
+            ['c1', 'c2', 'c3', 'c4', 'bg'].forEach(k => {
                 ['r', 'g', 'b'].forEach(ch => {
                     const diff = targetPalette[k][ch] - currentPalette[k][ch];
                     maxDiff = Math.max(maxDiff, Math.abs(diff));
-                    currentPalette[k][ch] += diff * 0.08;
+                    currentPalette[k][ch] += diff * step;
                 });
             });
-            currentPalette.bg = targetPalette.bg;
-            if (bgFallback2D) bgFallback2D.rebuildSprites();
-            if (npFallback2D) npFallback2D.rebuildSprites();
-            if (maxDiff < 0.4) paletteAnimating = false;
+            if (usingFallback2D) {
+                if (bgAurora) bgAurora.rebuildSprites();
+                if (npAurora) npAurora.rebuildSprites();
+            }
+            if (maxDiff < 0.35) paletteAnimating = false;
         }
 
         /* ==================================================================
@@ -1355,6 +1486,7 @@
             if (!album) return;
             currentViewedAlbumId = albumId;
 
+            document.getElementById('det-album-type').textContent = album.type || 'Álbum';
             document.getElementById('det-album-title').textContent = album.title;
             document.getElementById('det-album-artist').textContent = album.artist;
             document.getElementById('det-album-img').src = album.cover;
@@ -1414,7 +1546,10 @@
                 return;
             }
             
-            const resSongs = cancionesData.filter(s => normalizeStr(s.title).includes(q) || normalizeStr(s.artist).includes(q));
+            const resSongs = cancionesData.filter(s => {
+                const alb = albumsData.find(a => a.id === s.album);
+                return normalizeStr(s.title).includes(q) || normalizeStr(s.artist).includes(q) || (alb && normalizeStr(alb.title).includes(q));
+            });
             const resArts = artistsData.filter(a => normalizeStr(a.name).includes(q));
             const resAlbs = albumsData.filter(a => normalizeStr(a.title).includes(q) || normalizeStr(a.artist).includes(q));
 
@@ -1479,13 +1614,13 @@
             document.querySelectorAll(`.track-row-${idx}`).forEach(el => el.classList.add('active'));
 
             document.getElementById('player-title').textContent = song.title;
+            document.getElementById('player-badge').textContent = song.badge || 'Single';
             document.getElementById('player-artist').textContent = song.artist;
             document.getElementById('np-title-large').textContent = song.title;
             document.getElementById('np-artist-large').textContent = song.artist;
             document.getElementById('player-img').src = song.cover;
             document.getElementById('np-img-large').src = song.cover;
             
-            loadCoverIntoKawarp(song.cover, song.title);
             extractDynamicPaletteFromImage(song.cover, song.title);
             fetchLyrics(song.lrc);
         }
@@ -1542,7 +1677,7 @@
                 _lyricLastFrameMs = null;
                 ui.np.classList.add('active'); 
                 ui.app.classList.add('scaled'); 
-                syncKawarpPlaybackState();
+                if (!usingFallback2D && npAurora) npAurora.resize();
                 if (lyricPlayer) {
                     lyricPlayer.setCurrentTime(Math.round(activeAudio.currentTime * 1000), true);
                     setTimeout(() => lyricPlayer.calcLayout(true, true), 50);
@@ -1550,12 +1685,12 @@
             } else { 
                 ui.np.classList.remove('active'); 
                 ui.app.classList.remove('scaled'); 
-                syncKawarpPlaybackState();
+                if (!usingFallback2D && bgAurora) bgAurora.resize();
             }
         }
 
         /* ==================================================================
-           LETRAS TTML SINCRONIZADAS (FÍSICAS Y ANIMACIÓN APPLE MUSIC)
+           LETRAS TTML SINCRONIZADAS (APPLE MUSIC)
            ================================================================== */
         let lyricPlayer = null;
 
@@ -1570,15 +1705,9 @@
             lyricPlayer.setEnableBlur(true);
             lyricPlayer.setEnableScale(true);
 
-            if (typeof lyricPlayer.setAlignAnchor === 'function') {
-                lyricPlayer.setAlignAnchor('center');
-            }
-            if (typeof lyricPlayer.setAlignPosition === 'function') {
-                lyricPlayer.setAlignPosition(0.38);
-            }
-            if (typeof lyricPlayer.setWordFadeWidth === 'function') {
-                lyricPlayer.setWordFadeWidth(0.5);
-            }
+            if (typeof lyricPlayer.setAlignAnchor === 'function') lyricPlayer.setAlignAnchor('center');
+            if (typeof lyricPlayer.setAlignPosition === 'function') lyricPlayer.setAlignPosition(0.38);
+            if (typeof lyricPlayer.setWordFadeWidth === 'function') lyricPlayer.setWordFadeWidth(0.5);
             if (typeof lyricPlayer.setLinePosYSpringParams === 'function') {
                 lyricPlayer.setLinePosYSpringParams({ mass: 1.0, damping: 16.0, stiffness: 105, soft: false });
             }
@@ -1797,7 +1926,7 @@
         }
 
         /* ==================================================================
-           BUCLE DE RENDERIZADO PRINCIPAL (KAWARP BEAT RESPONSE + LYRICS)
+           BUCLE DE RENDERIZADO PRINCIPAL (VIVID AURORA + LYRICS)
            ================================================================== */
         function renderLoop(rafTime) {
             if (!rafTime) rafTime = performance.now();
@@ -1805,30 +1934,19 @@
             if (!document.hidden) {
                 const dtMs = _lastBgFrameMs ? Math.min(60, rafTime - _lastBgFrameMs) : 16.67;
                 _lastBgFrameMs = rafTime;
+                const dtSec = dtMs / 1000;
                 const dtFactor = dtMs / 16.67;
 
                 const rawEnergy = getAudioEnergy();
-                // Envolvente suave estilo Better Lyrics Shaders (ataque rápido, caída sedosa)
-                beatEnvelope += (rawEnergy - beatEnvelope) * (rawEnergy > beatEnvelope ? 0.32 : 0.08);
+                beatEnvelope += (rawEnergy - beatEnvelope) * (rawEnergy > beatEnvelope ? 0.30 : 0.08);
+                auroraTime += dtSec * (0.95 + beatEnvelope * 1.45);
 
-                if (usingFallback2D) {
-                    interpolatePalette();
-                    if (isNPOpen && npFallback2D) npFallback2D.render(beatEnvelope, dtFactor);
-                    else if (!isNPOpen && bgFallback2D) bgFallback2D.render(beatEnvelope, dtFactor);
+                interpolatePalette(dtFactor);
+
+                if (isNPOpen) {
+                    if (npAurora) npAurora.render(auroraTime, beatEnvelope);
                 } else {
-                    const activeKw = isNPOpen ? npKawarp : bgKawarp;
-                    if (activeKw && typeof activeKw.setOptions === 'function') {
-                        const targetSpeed = 0.95 + beatEnvelope * 1.45;
-                        const targetScale = 1.05 + beatEnvelope * 0.06;
-                        if (Math.abs(targetSpeed - lastKawarpSpeed) > 0.012 || Math.abs(targetScale - lastKawarpScale) > 0.002) {
-                            lastKawarpSpeed = targetSpeed;
-                            lastKawarpScale = targetScale;
-                            activeKw.setOptions({
-                                animationSpeed: targetSpeed,
-                                scale: targetScale
-                            });
-                        }
-                    }
+                    if (bgAurora) bgAurora.render(auroraTime, beatEnvelope);
                 }
 
                 if (activeAudio.duration && !isNaN(activeAudio.duration)) {
@@ -1871,6 +1989,8 @@
                         }
                     }
                 }
+            } else {
+                _lastBgFrameMs = 0;
             }
 
             requestAnimationFrame(renderLoop);
@@ -1931,14 +2051,13 @@
             ui.iconNp = document.getElementById('icon-play-np');
             ui.volDesk = document.getElementById('vol-fill-desk');
 
-            initKawarpEngines();
+            initAuroraEngines();
 
             renderGrid(cancionesData, 'grid-songs', 'song');
             renderGrid(albumsData, 'grid-albums', 'album');
             renderGrid(artistsData, 'grid-artists', 'artist');
             
             document.getElementById('search-input').addEventListener('input', handleSearch);
-            document.addEventListener('visibilitychange', syncKawarpPlaybackState);
             document.body.addEventListener('click', ensureAudioContext, { once: true });
             document.body.addEventListener('touchstart', ensureAudioContext, { once: true });
 
