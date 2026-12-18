@@ -800,6 +800,10 @@
         const LA_OLD_SKUL_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/La%20Old%20Skul_spotdown.org.mp3";
         const LA_OLD_SKUL_LRC   = "https://file.garden/at9scU_zRwyf0YlT/Rauw%20Alejandro%20-%20La%20Old%20Skul.ttml";
 
+        const PARADIXE_COVER = "https://file.garden/at9scU_zRwyf0YlT/PARADIXE.jpg";
+        const PARADIXE_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/PARADIXE_spotdown.org.mp3";
+        const PARADIXE_LRC   = "https://file.garden/at9scU_zRwyf0YlT/PARADIXE.ttml";
+
         const albumsData = [
             { 
                 id: "modo-oculto-single", 
@@ -824,6 +828,14 @@
                 cover: LA_OLD_SKUL_COVER, 
                 year: "2021",
                 type: "Álbum"
+            },
+            { 
+                id: "paradixe-single", 
+                title: "PARADIXE", 
+                artist: "Feid, El Americano 4KT & Pirlo", 
+                cover: PARADIXE_COVER, 
+                year: "2026",
+                type: "Sencillo"
             }
         ];
 
@@ -857,13 +869,26 @@
                 album: "vice-versa",
                 badge: "VICE VERSA",
                 trackNum: 1
+            },
+            { 
+                title: "PARADIXE", 
+                artist: "Feid, El Americano 4KT & Pirlo", 
+                url: PARADIXE_AUDIO, 
+                lrc: PARADIXE_LRC,
+                cover: PARADIXE_COVER,
+                album: "paradixe-single",
+                badge: "Single",
+                trackNum: 1
             }
         ];
 
         const artistsData = [
             { name: "Yan Block", img: MODO_OCULTO_COVER },
             { name: "Arcángel", img: EN_TUS_SUENOS_COVER },
-            { name: "Rauw Alejandro", img: LA_OLD_SKUL_COVER }
+            { name: "Rauw Alejandro", img: LA_OLD_SKUL_COVER },
+            { name: "Feid", img: PARADIXE_COVER },
+            { name: "El Americano 4KT", img: PARADIXE_COVER },
+            { name: "Pirlo", img: PARADIXE_COVER }
         ];
 
         /* ==================================================================
@@ -1080,7 +1105,6 @@
                     ctx.drawImage(img, 0, 0, 48, 48);
                     const data = ctx.getImageData(0, 0, 48, 48).data;
 
-                    // Muestrear 4 cuadrantes para reflejar fielmente la distribución de color real de la portada
                     const quadSums = [
                         { r: 0, g: 0, b: 0, n: 0 },
                         { r: 0, g: 0, b: 0, n: 0 },
@@ -1143,7 +1167,18 @@
             let acc2 = { r: 255, g: 94, b: 126 };
             let bg = { r: 12, g: 12, b: 18 };
 
-            if (norm.includes('old skul')) {
+            if (norm.includes('paradixe')) {
+                acc1 = { r: 34, g: 211, b: 94 };
+                acc2 = { r: 56, g: 239, b: 125 };
+                bg = { r: 8, g: 20, b: 14 };
+                targetPalette = {
+                    c1: { r: 28, g: 165, b: 78 },
+                    c2: { r: 42, g: 190, b: 112 },
+                    c3: { r: 20, g: 110, b: 68 },
+                    c4: { r: 16, g: 75, b: 52 },
+                    bg
+                };
+            } else if (norm.includes('old skul')) {
                 acc1 = { r: 92, g: 184, b: 255 };
                 acc2 = { r: 245, g: 130, b: 174 };
                 bg = { r: 14, g: 18, b: 28 };
