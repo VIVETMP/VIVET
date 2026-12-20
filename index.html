@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>VIVETMP Music - Apple Music Edition</title>
+    <title>VIVETMP Music - Apple & Glassy Edition</title>
     
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
     <!-- Iconos -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- Motor de letras sincrónicas y fondo MeshGradient estilo Apple Music -->
+    <!-- Motor de letras sincrónicas estilo Apple Music -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@applemusic-like-lyrics/core@0.5.1/dist/style.css">
     
     <script>
@@ -23,20 +23,21 @@
         });
     </script>
     <script type="module">
-        import { LyricPlayer, BackgroundRender, MeshGradientRenderer } from "https://esm.sh/@applemusic-like-lyrics/core@0.5.1";
-        const payload = { LyricPlayer, BackgroundRender, MeshGradientRenderer };
-        if (window.__AMLLResolver) window.__AMLLResolver(payload);
-        else window.__AMLLReady = Promise.resolve(payload);
+        import { LyricPlayer } from "https://esm.sh/@applemusic-like-lyrics/core@0.5.1";
+        if (window.__AMLLResolver) window.__AMLLResolver(LyricPlayer);
+        else window.__AMLLReady = Promise.resolve(LyricPlayer);
     </script>
     
     <style>
         /* ==================================================================
-           SISTEMA DE DISEÑO APPLE MUSIC
+           SISTEMA DE DISEÑO APPLE MUSIC & GLASSY MUSIC
            ================================================================== */
         :root {
-            --bg-deep: #0b0b0f;
-            --bg-surface: rgba(28, 28, 34, 0.50);
-            --bg-glass-heavy: rgba(28, 28, 34, 0.64);
+            --bg-deep: #0b0b10;
+            --glass-left: rgba(40, 140, 210, 0.14);
+            --glass-right: rgba(150, 75, 220, 0.14);
+            --bg-surface: rgba(20, 20, 28, 0.48);
+            --bg-glass-heavy: rgba(20, 20, 28, 0.60);
             --bg-glass-hover: rgba(255, 255, 255, 0.11);
             
             --text-primary: #ffffff;
@@ -47,10 +48,10 @@
             --border-highlight: rgba(255, 255, 255, 0.18);
             --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.42);
             
-            /* Acento natural extraído de la portada */
-            --accent-1: #fa243c;
-            --accent-2: #ff5e7e;
-            --accent-glow: rgba(250, 36, 60, 0.35);
+            /* Acentos espaciales extraídos de las mitades de la portada */
+            --accent-1: #38bdf8;
+            --accent-2: #a855f7;
+            --accent-glow: rgba(56, 189, 248, 0.36);
             
             --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Outfit', 'Helvetica Neue', sans-serif;
             --font-main: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
@@ -78,7 +79,7 @@
         }
 
         /* ==================================================================
-           FONDO DINÁMICO APPLE MUSIC (DOUBLE SCRIM + MESH GRADIENT)
+           FONDO FLUIDO ESPACIAL (COLORES FIELES A CADA MITAD DE PORTADA)
            ================================================================== */
         #ambient-bg, .np-bg-wrap {
             position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
@@ -86,8 +87,7 @@
             contain: strict;
         }
 
-        #ambient-bg canvas,
-        .np-bg-wrap canvas {
+        .spatial-canvas {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -95,21 +95,19 @@
             display: block;
             pointer-events: none;
             z-index: 1;
-            filter: saturate(1.18);
         }
 
-        #ambient-bg canvas.is-fallback-2d,
-        .np-bg-wrap canvas.is-fallback-2d {
-            inset: -18%;
-            width: 136%;
-            height: 136%;
-            filter: blur(44px) saturate(165%);
+        .spatial-canvas.is-fallback-2d {
+            inset: -14%;
+            width: 128%;
+            height: 128%;
+            filter: blur(44px) saturate(160%);
             transform: translate3d(0, 0, 0);
         }
 
         .ambient-overlay {
             position: absolute; inset: 0;
-            background: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.38) 100%);
+            background: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.40) 100%);
             z-index: 2;
             pointer-events: none;
         }
@@ -135,12 +133,13 @@
             width: var(--sidebar-width); height: calc(100vh - var(--player-height) - 48px);
             margin: 24px 0 24px 24px; padding: 40px 24px;
             display: flex; flex-direction: column; gap: 48px;
-            background: var(--bg-surface);
+            background: linear-gradient(155deg, var(--glass-left), var(--bg-surface) 55%, var(--glass-right));
             border: 1px solid var(--border-subtle);
             border-radius: 28px;
             backdrop-filter: blur(42px) saturate(190%); -webkit-backdrop-filter: blur(42px) saturate(190%);
             flex-shrink: 0; z-index: 20; position: relative;
             box-shadow: 0 24px 55px rgba(0,0,0,0.30), inset 0 1px 1px rgba(255,255,255,0.16);
+            transition: background 0.8s ease;
         }
         
         .brand { font-family: var(--font-display); font-size: 26px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 14px; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.35); }
@@ -174,7 +173,7 @@
         }
 
         .page-header { margin-bottom: 56px; position: relative; }
-        .page-header h1 { font-family: var(--font-display); font-size: 64px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.1; color: #fff; text-shadow: 0 6px 28px rgba(0,0,0,0.22); }
+        .page-header h1 { font-family: var(--font-display); font-size: 64px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.1; color: #fff; text-shadow: 0 6px 28px rgba(0,0,0,0.25); }
         .page-header p { font-size: 18px; color: var(--text-secondary); font-weight: 500; letter-spacing: -0.01em; }
         .section-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 56px 0 32px; display: flex; align-items: center; justify-content: space-between; }
 
@@ -191,7 +190,7 @@
         
         .card-img-wrapper { position: relative; width: 100%; aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-float); background: #111; z-index: 2; border: 1px solid rgba(255,255,255,0.14); transition: box-shadow 0.35s ease; }
         .card:hover .card-img-wrapper { box-shadow: 0 24px 50px rgba(0,0,0,0.52); }
-        .card.active .card-img-wrapper { box-shadow: 0 24px 55px rgba(0,0,0,0.56), 0 0 28px var(--accent-glow); border-color: rgba(255,255,255,0.26); }
+        .card.active .card-img-wrapper { box-shadow: 0 24px 55px rgba(0,0,0,0.56), 0 0 28px var(--accent-glow); border-color: rgba(255,255,255,0.28); }
         .card-img-wrapper::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); border-radius: 22px; pointer-events: none; }
         .card-img-wrapper.is-circle { border-radius: 50%; }
         .card-img-wrapper.is-circle::after { border-radius: 50%; }
@@ -201,7 +200,7 @@
         .card-play-btn { position: absolute; bottom: 16px; right: 16px; width: 52px; height: 52px; background: rgba(0,0,0,0.45); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.28); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; opacity: 0; transform: translate3d(0, 14px, 0) scale(0.9); transition: transform 0.35s var(--ease-fluid), opacity 0.3s ease, background-color 0.25s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.42); z-index: 3; }
         .card-play-btn i { margin-left: 4px; }
         .card:hover .card-play-btn { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-        .card.active .card-play-btn { opacity: 1; transform: translate3d(0, 0, 0) scale(1); background: var(--accent-1); border-color: rgba(255,255,255,0.32); color: #fff; box-shadow: 0 8px 22px var(--accent-glow); }
+        .card.active .card-play-btn { opacity: 1; transform: translate3d(0, 0, 0) scale(1); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-color: rgba(255,255,255,0.34); color: #fff; box-shadow: 0 8px 22px var(--accent-glow); }
         .card-play-btn:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; transform: scale(1.08) !important; }
 
         .card-info { padding: 0 4px; }
@@ -209,7 +208,7 @@
         .card-subtitle { font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .card.active .card-title { color: #fff; }
         .card-badge { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.8px; z-index: 3; border: 1px solid rgba(255,255,255,0.22); display: none; }
-        .card.active .card-badge.playing { display: block; background: var(--accent-1); color: #fff; box-shadow: 0 4px 16px var(--accent-glow); }
+        .card.active .card-badge.playing { display: block; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 4px 16px var(--accent-glow); }
 
         .track-list { display: flex; flex-direction: column; gap: 8px; width: 100%; padding-bottom: 40px;}
         .track-row { display: flex; align-items: center; gap: 24px; padding: 16px 24px; border-radius: 18px; cursor: pointer; transition: transform 0.25s var(--ease-fluid), background-color 0.25s ease; border: 1px solid transparent; background: transparent; }
@@ -236,22 +235,22 @@
         .hero-subtitle { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--text-secondary); }
         .hero-stats { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-top: 8px; display: flex; align-items: center; gap: 12px;}
         .hero-actions { display: flex; gap: 16px; margin-top: 32px; }
-        .btn-primary { background: #ffffff; color: #000000; font-family: var(--font-display); font-weight: 700; font-size: 16px; padding: 16px 48px; border-radius: 100px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background-color 0.25s ease, color 0.25s ease; border: none; outline: none; box-shadow: 0 12px 30px rgba(0,0,0,0.28); }
-        .btn-primary:hover { transform: translate3d(0, -4px, 0) scale(1.02); background: var(--accent-1); color: #fff; box-shadow: 0 16px 38px var(--accent-glow); }
+        .btn-primary { background: #ffffff; color: #000000; font-family: var(--font-display); font-weight: 700; font-size: 16px; padding: 16px 48px; border-radius: 100px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.3s var(--ease-fluid), background 0.25s ease, color 0.25s ease; border: none; outline: none; box-shadow: 0 12px 30px rgba(0,0,0,0.28); }
+        .btn-primary:hover { transform: translate3d(0, -4px, 0) scale(1.02); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 16px 38px var(--accent-glow); }
         .btn-primary:active { transform: scale(0.96); }
 
         /* ==================================================================
-           PERSISTENT BOTTOM PLAYER (APPLE MUSIC FROSTED BAR)
+           PERSISTENT BOTTOM PLAYER (GLASSY BAR CON TONOS DE AMBAS MITADES)
            ================================================================== */
         .player-wrapper { position: fixed; bottom: 32px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 50; pointer-events: none; padding: 0 32px; }
         .player-pill {
             pointer-events: auto; width: 100%; max-width: 1100px; height: var(--player-height);
-            background: var(--bg-glass-heavy);
+            background: linear-gradient(115deg, var(--glass-left), var(--bg-glass-heavy) 50%, var(--glass-right));
             backdrop-filter: blur(42px) saturate(195%); -webkit-backdrop-filter: blur(42px) saturate(195%);
             border: 1px solid var(--border-highlight); border-radius: 26px;
             display: flex; align-items: center; justify-content: space-between; padding: 12px 24px;
             box-shadow: 0 28px 65px rgba(0,0,0,0.50), inset 0 1px 1px rgba(255,255,255,0.20);
-            transition: transform 0.35s var(--ease-fluid), border-color 0.3s ease;
+            transition: transform 0.35s var(--ease-fluid), border-color 0.3s ease, background 0.8s ease;
             position: relative; overflow: hidden; will-change: transform;
         }
         .player-pill:hover { transform: translate3d(0, -4px, 0); border-color: rgba(255,255,255,0.28); }
@@ -295,7 +294,7 @@
         .btn-fullscreen:hover { background: rgba(255,255,255,0.22); transform: scale(1.08); color: #fff; }
 
         /* ==================================================================
-           FULLSCREEN NOW PLAYING (APPLE MUSIC MESH + LETRAS LIMPIAS)
+           FULLSCREEN NOW PLAYING (COLORES ESPACIALES + LETRAS LIMPIAS)
            ================================================================== */
         #np-fs {
             position: fixed; inset: 0; z-index: 100;
@@ -311,7 +310,7 @@
         }
 
         .np-bg-wrap { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        .np-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 55% 45%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.24) 100%); z-index: 2; }
+        .np-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 55% 45%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.26) 100%); z-index: 2; }
 
         @media (min-width: 1025px) {
             .btn-collapse {
@@ -520,7 +519,7 @@
             .nav-item-mob.active i { transform: scale(1.18) translate3d(0, -4px, 0); color: var(--accent-1); }
 
             .player-wrapper { bottom: calc(var(--nav-height-mob) + 16px); padding: 0 16px; }
-            .player-pill { height: 72px; padding: 8px 20px 8px 8px; border-radius: 20px; background: rgba(26, 26, 32, 0.74); }
+            .player-pill { height: 72px; padding: 8px 20px 8px 8px; border-radius: 20px; background: linear-gradient(115deg, var(--glass-left), rgba(22, 22, 30, 0.72) 50%, var(--glass-right)); }
             .player-img { width: 56px; height: 56px; border-radius: 12px; }
             .player-controls, .player-actions { display: none; }
             .player-info { width: 75%; }
@@ -585,8 +584,9 @@
 </head>
 <body>
 
-    <!-- FONDO MESH GRADIENT ESTILO APPLE MUSIC -->
+    <!-- FONDO ESPACIAL FIEL A LA PORTADA (APPLE MUSIC / GLASSY MUSIC) -->
     <div id="ambient-bg">
+        <canvas id="bg-spatial-canvas" class="spatial-canvas"></canvas>
         <div class="ambient-overlay"></div>
     </div>
 
@@ -735,6 +735,7 @@
     <!-- OVERLAY FULLSCREEN NOW PLAYING -->
     <div id="np-fs">
         <div class="np-bg-wrap">
+            <canvas id="np-spatial-canvas" class="spatial-canvas"></canvas>
             <div class="np-overlay"></div>
         </div>
         
@@ -805,6 +806,10 @@
         const PARADIXE_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/PARADIXE_spotdown.org.mp3";
         const PARADIXE_LRC   = "https://file.garden/at9scU_zRwyf0YlT/PARADIXE.ttml";
 
+        const SUSU_COVER = "https://file.garden/at9scU_zRwyf0YlT/SUSU.jpg";
+        const SUSU_AUDIO = "https://file.garden/at9scU_zRwyf0YlT/SUSU_spotdown.org.mp3";
+        const SUSU_LRC   = "https://file.garden/at9scU_zRwyf0YlT/Omar%20Courtz%20-%20SUSU.ttml";
+
         const albumsData = [
             { 
                 id: "modo-oculto-single", 
@@ -835,6 +840,14 @@
                 title: "PARADIXE", 
                 artist: "Feid, El Americano 4KT & Pirlo", 
                 cover: PARADIXE_COVER, 
+                year: "2026",
+                type: "Sencillo"
+            },
+            { 
+                id: "susu-single", 
+                title: "SUSU", 
+                artist: "Omar Courtz", 
+                cover: SUSU_COVER, 
                 year: "2026",
                 type: "Sencillo"
             }
@@ -880,6 +893,16 @@
                 album: "paradixe-single",
                 badge: "Single",
                 trackNum: 1
+            },
+            { 
+                title: "SUSU", 
+                artist: "Omar Courtz", 
+                url: SUSU_AUDIO, 
+                lrc: SUSU_LRC,
+                cover: SUSU_COVER,
+                album: "susu-single",
+                badge: "Single",
+                trackNum: 1
             }
         ];
 
@@ -889,266 +912,312 @@
             { name: "Rauw Alejandro", img: LA_OLD_SKUL_COVER },
             { name: "Feid", img: PARADIXE_COVER },
             { name: "El Americano 4KT", img: PARADIXE_COVER },
-            { name: "Pirlo", img: PARADIXE_COVER }
+            { name: "Pirlo", img: PARADIXE_COVER },
+            { name: "Omar Courtz", img: SUSU_COVER }
         ];
 
         /* ==================================================================
-           FONDO MESH GRADIENT APPLE MUSIC + DOUBLE SCRIM COLOR GRADING
+           MOTOR WEBGL ESPACIAL (APPLE MUSIC / GLASSY MUSIC COVER FLOW)
+           Preserva la ubicación exacta de los colores (mitades/cuadrantes)
            ================================================================== */
-        let bgMesh = null;
-        let npMesh = null;
-        let usingFallback2D = false;
-        let bgFallback = null;
-        let npFallback = null;
+        const SPATIAL_VERT = `
+            attribute vec2 a_pos;
+            varying vec2 v_uv;
+            void main() {
+                v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);
+                gl_Position = vec4(a_pos, 0.0, 1.0);
+            }
+        `;
 
-        let currentPalette = {
-            c1: { r: 65, g: 85, b: 145 },
-            c2: { r: 95, g: 60, b: 130 },
-            c3: { r: 45, g: 65, b: 110 },
-            c4: { r: 30, g: 40, b: 75 },
-            bg: { r: 12, g: 14, b: 22 }
-        };
-        let targetPalette = {
-            c1: { ...currentPalette.c1 },
-            c2: { ...currentPalette.c2 },
-            c3: { ...currentPalette.c3 },
-            c4: { ...currentPalette.c4 },
-            bg: { ...currentPalette.bg }
-        };
-        let paletteAnimating = false;
-        let fallbackTime = 0;
-        let beatEnvelope = 0;
-        let currentCoverUrl = "";
-        let currentSongTitle = "";
-        let meshRequestId = 0;
+        const SPATIAL_FRAG = `
+            precision highp float;
+            varying vec2 v_uv;
+            uniform sampler2D u_texPrev;
+            uniform sampler2D u_texCurr;
+            uniform float u_mix;
+            uniform float u_time;
+            uniform float u_aspect;
+            uniform float u_energy;
 
-        class AppleMusicFallback2D {
-            constructor(containerEl) {
-                this.canvas = document.createElement('canvas');
-                this.canvas.className = 'is-fallback-2d';
-                this.ctx = this.canvas.getContext('2d', { alpha: false });
-                this.width = 160;
-                this.height = 160;
-                this.canvas.width = this.width;
-                this.canvas.height = this.height;
-                containerEl.insertBefore(this.canvas, containerEl.firstChild);
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
 
-                this.orbs = [
-                    { x: 0.25, y: 0.28, r: 0.60, key: 'c1', speed: 0.42, phase: 0 },
-                    { x: 0.76, y: 0.34, r: 0.64, key: 'c2', speed: 0.36, phase: 2.0 },
-                    { x: 0.42, y: 0.78, r: 0.66, key: 'c3', speed: 0.40, phase: 4.1 },
-                    { x: 0.78, y: 0.80, r: 0.56, key: 'c4', speed: 0.48, phase: 1.4 }
-                ];
-                this.sprites = {};
-                this.rebuildSprites();
+            float snoise(vec2 v) {
+                const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                vec2 i  = floor(v + dot(v, C.yy));
+                vec2 x0 = v - i + dot(i, C.xx);
+                vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                vec4 x12 = x0.xyxy + C.xxzz;
+                x12.xy -= i1;
+                i = mod289(i);
+                vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+                vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+                m = m * m;
+                m = m * m;
+                vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                vec3 h = abs(x) - 0.5;
+                vec3 ox = floor(x + 0.5);
+                vec3 a0 = x - ox;
+                m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+                vec3 g;
+                g.x = a0.x * x0.x + h.x * x0.y;
+                g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                return 130.0 * dot(m, g);
             }
 
-            rebuildSprites() {
-                const size = 128, half = 64;
-                ['c1', 'c2', 'c3', 'c4'].forEach(key => {
-                    if (!this.sprites[key]) {
-                        const sc = document.createElement('canvas');
-                        sc.width = size; sc.height = size;
-                        this.sprites[key] = sc;
-                    }
-                    const sc = this.sprites[key];
-                    const sctx = sc.getContext('2d');
-                    sctx.clearRect(0, 0, size, size);
-                    const col = currentPalette[key];
-                    const r = Math.round(col.r), g = Math.round(col.g), b = Math.round(col.b);
-                    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
-                    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.90)`);
-                    grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.46)`);
-                    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-                    sctx.fillStyle = grad;
-                    sctx.fillRect(0, 0, size, size);
+            // Blur Gaussiano de 13 muestras para un degradado cremoso sin pérdida espacial
+            vec3 sampleBlurredCover(sampler2D tex, vec2 uv) {
+                vec3 c = texture2D(tex, uv).rgb * 0.20;
+                float r1 = 0.065;
+                float r2 = 0.145;
+
+                c += texture2D(tex, clamp(uv + vec2( r1,  0.0), 0.01, 0.99)).rgb * 0.09;
+                c += texture2D(tex, clamp(uv + vec2(-r1,  0.0), 0.01, 0.99)).rgb * 0.09;
+                c += texture2D(tex, clamp(uv + vec2( 0.0,  r1), 0.01, 0.99)).rgb * 0.09;
+                c += texture2D(tex, clamp(uv + vec2( 0.0, -r1), 0.01, 0.99)).rgb * 0.09;
+
+                c += texture2D(tex, clamp(uv + vec2( r1,  r1), 0.01, 0.99)).rgb * 0.06;
+                c += texture2D(tex, clamp(uv + vec2(-r1,  r1), 0.01, 0.99)).rgb * 0.06;
+                c += texture2D(tex, clamp(uv + vec2( r1, -r1), 0.01, 0.99)).rgb * 0.06;
+                c += texture2D(tex, clamp(uv + vec2(-r1, -r1), 0.01, 0.99)).rgb * 0.06;
+
+                c += texture2D(tex, clamp(uv + vec2( r2,  0.0), 0.01, 0.99)).rgb * 0.05;
+                c += texture2D(tex, clamp(uv + vec2(-r2,  0.0), 0.01, 0.99)).rgb * 0.05;
+                c += texture2D(tex, clamp(uv + vec2( 0.0,  r2), 0.01, 0.99)).rgb * 0.05;
+                c += texture2D(tex, clamp(uv + vec2( 0.0, -r2), 0.01, 0.99)).rgb * 0.05;
+                return c;
+            }
+
+            void main() {
+                vec2 p = v_uv - 0.5;
+
+                // Ajuste semi-proporcional para que mitades izq/der o arr/abj se vean siempre en desktop y móvil
+                vec2 aspectScale = (u_aspect > 1.0)
+                    ? vec2(1.0, mix(1.0, 1.0 / u_aspect, 0.45))
+                    : vec2(mix(1.0, u_aspect, 0.45), 1.0);
+                vec2 sp = p * aspectScale;
+
+                // Respiración suave sin rotar 360° (mantiene cada color en su lado de la portada)
+                float angle = sin(u_time * 0.16) * 0.09;
+                float ca = cos(angle), sa = sin(angle);
+                vec2 rp = mat2(ca, -sa, sa, ca) * sp;
+
+                // Flujo líquido orgánico local (Domain Warping)
+                vec2 np = rp * 1.45;
+                vec2 n1 = vec2(
+                    snoise(np + vec2(u_time * 0.10, u_time * 0.07)),
+                    snoise(np + vec2(-u_time * 0.08, u_time * 0.12) + vec2(4.2, 1.9))
+                );
+                vec2 n2 = vec2(
+                    snoise(np * 1.65 + n1 * 0.55 + vec2(-u_time * 0.11, u_time * 0.08) + vec2(2.3, 7.1)),
+                    snoise(np * 1.65 + n1 * 0.55 + vec2(u_time * 0.09, -u_time * 0.10) + vec2(6.8, 3.5))
+                );
+
+                vec2 warp = (n1 * 0.085 + n2 * 0.042) * (1.0 + u_energy * 0.35);
+                vec2 sampleUV = clamp(rp * (0.90 - u_energy * 0.04) + 0.5 + warp, 0.02, 0.98);
+
+                vec3 colCurr = sampleBlurredCover(u_texCurr, sampleUV);
+                vec3 col = colCurr;
+                if (u_mix < 0.999) {
+                    vec3 colPrev = sampleBlurredCover(u_texPrev, sampleUV);
+                    col = mix(colPrev, colCurr, u_mix);
+                }
+
+                // Realce sedoso tipo Apple Music P3 + brillo suave de cristal en crestas
+                float lum = dot(col, vec3(0.299, 0.587, 0.114));
+                col = mix(vec3(lum), col, 1.22);
+                col += max(0.0, n2.x * 0.5 + 0.5) * 0.035 * (col + 0.08) * (1.0 + u_energy * 0.6);
+
+                // Viñeta ligera para profundidad cinematográfica
+                float vig = 1.0 - smoothstep(0.45, 1.35, length(p) * 1.30);
+                col *= (0.80 + 0.20 * vig);
+
+                // Dithering anti-bandas
+                float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * (1.5 / 255.0);
+                col += dither;
+
+                gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+            }
+        `;
+
+        class AppleMusicSpatialLiquidEngine {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.gl = null;
+                this.ok = false;
+                this.mixProgress = 1.0;
+                this.hasInitialTexture = false;
+                if (!this.canvas) return;
+
+                const gl = this.canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false }) ||
+                           this.canvas.getContext('experimental-webgl', { alpha: false, antialias: false });
+                if (!gl) return;
+
+                this.gl = gl;
+                const vs = this.compileShader(gl.VERTEX_SHADER, SPATIAL_VERT);
+                const fs = this.compileShader(gl.FRAGMENT_SHADER, SPATIAL_FRAG);
+                if (!vs || !fs) return;
+
+                const prog = gl.createProgram();
+                gl.attachShader(prog, vs);
+                gl.attachShader(prog, fs);
+                gl.linkProgram(prog);
+                if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+                this.program = prog;
+                gl.useProgram(prog);
+
+                const buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+                const loc = gl.getAttribLocation(prog, 'a_pos');
+                gl.enableVertexAttribArray(loc);
+                gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+                this.uTexPrev = gl.getUniformLocation(prog, 'u_texPrev');
+                this.uTexCurr = gl.getUniformLocation(prog, 'u_texCurr');
+                this.uMix = gl.getUniformLocation(prog, 'u_mix');
+                this.uTime = gl.getUniformLocation(prog, 'u_time');
+                this.uAspect = gl.getUniformLocation(prog, 'u_aspect');
+                this.uEnergy = gl.getUniformLocation(prog, 'u_energy');
+
+                this.texPrev = this.createTexture();
+                this.texCurr = this.createTexture();
+
+                this.ok = true;
+                this.resize();
+            }
+
+            compileShader(type, src) {
+                const s = this.gl.createShader(type);
+                this.gl.shaderSource(s, src);
+                this.gl.compileShader(s);
+                if (!this.gl.getShaderParameter(s, this.gl.COMPILE_STATUS)) {
+                    console.warn(this.gl.getShaderInfoLog(s));
+                    return null;
+                }
+                return s;
+            }
+
+            createTexture() {
+                const gl = this.gl;
+                const tex = gl.createTexture();
+                gl.bindTexture(gl.TEXTURE_2D, tex);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([14, 16, 28, 255]));
+                return tex;
+            }
+
+            setTextureCanvas(sourceCanvas) {
+                if (!this.ok || !sourceCanvas) return;
+                const gl = this.gl;
+                if (this.hasInitialTexture) {
+                    const tmp = this.texPrev;
+                    this.texPrev = this.texCurr;
+                    this.texCurr = tmp;
+                    this.mixProgress = 0.0;
+                } else {
+                    this.hasInitialTexture = true;
+                    this.mixProgress = 1.0;
+                }
+                gl.bindTexture(gl.TEXTURE_2D, this.texCurr);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceCanvas);
+            }
+
+            resize() {
+                if (!this.ok) return;
+                const scale = 0.45;
+                const w = Math.max(240, Math.floor(window.innerWidth * scale));
+                const h = Math.max(240, Math.floor(window.innerHeight * scale));
+                if (this.canvas.width !== w || this.canvas.height !== h) {
+                    this.canvas.width = w;
+                    this.canvas.height = h;
+                    this.gl.viewport(0, 0, w, h);
+                }
+            }
+
+            render(timeSec, dtSec, energy) {
+                if (!this.ok) return;
+                if (this.mixProgress < 1.0) {
+                    this.mixProgress = Math.min(1.0, this.mixProgress + dtSec * 1.15);
+                }
+                const smoothMix = this.mixProgress * this.mixProgress * (3.0 - 2.0 * this.mixProgress);
+
+                const gl = this.gl;
+                gl.useProgram(this.program);
+
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, this.texPrev);
+                gl.uniform1i(this.uTexPrev, 0);
+
+                gl.activeTexture(gl.TEXTURE1);
+                gl.bindTexture(gl.TEXTURE_2D, this.texCurr);
+                gl.uniform1i(this.uTexCurr, 1);
+
+                gl.uniform1f(this.uMix, smoothMix);
+                gl.uniform1f(this.uTime, timeSec);
+                gl.uniform1f(this.uAspect, Math.max(0.4, window.innerWidth / Math.max(1, window.innerHeight)));
+                gl.uniform1f(this.uEnergy, energy);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            }
+        }
+
+        class SpatialFallback2D {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                if (!this.canvas) return;
+                this.canvas.classList.add('is-fallback-2d');
+                this.ctx = this.canvas.getContext('2d', { alpha: false });
+                this.canvas.width = 128;
+                this.canvas.height = 128;
+                this.sourceCanvas = null;
+            }
+            setTextureCanvas(sc) {
+                this.sourceCanvas = sc;
+                this.render(0, 0, 0);
+            }
+            render(timeSec, dtSec, energy) {
+                if (!this.ctx || !this.sourceCanvas) return;
+                this.ctx.save();
+                this.ctx.translate(64, 64);
+                this.ctx.rotate(Math.sin(timeSec * 0.16) * 0.08);
+                const s = 1.12 + energy * 0.06;
+                this.ctx.scale(s, s);
+                this.ctx.drawImage(this.sourceCanvas, -64, -64, 128, 128);
+                this.ctx.restore();
+            }
+        }
+
+        let bgEngine = null;
+        let npEngine = null;
+        let usingFallback2D = false;
+        let spatialTime = 0;
+        let beatEnvelope = 0;
+        let bgRequestId = 0;
+
+        function initSpatialBackgrounds() {
+            bgEngine = new AppleMusicSpatialLiquidEngine('bg-spatial-canvas');
+            npEngine = new AppleMusicSpatialLiquidEngine('np-spatial-canvas');
+
+            if (!bgEngine.ok || !npEngine.ok) {
+                usingFallback2D = true;
+                bgEngine = new SpatialFallback2D('bg-spatial-canvas');
+                npEngine = new SpatialFallback2D('np-spatial-canvas');
+            } else {
+                window.addEventListener('resize', () => {
+                    bgEngine.resize();
+                    npEngine.resize();
                 });
             }
-
-            render(timeSec, energy) {
-                if (!this.ctx) return;
-                const ctx = this.ctx;
-                const bg = currentPalette.bg;
-                ctx.globalCompositeOperation = 'source-over';
-                ctx.fillStyle = `rgb(${Math.round(bg.r)}, ${Math.round(bg.g)}, ${Math.round(bg.b)})`;
-                ctx.fillRect(0, 0, this.width, this.height);
-                ctx.globalCompositeOperation = 'screen';
-
-                const scale = 1 + energy * 0.14;
-                for (let i = 0; i < this.orbs.length; i++) {
-                    const orb = this.orbs[i];
-                    const t = timeSec * orb.speed + orb.phase;
-                    const cx = (orb.x + Math.sin(t) * 0.16) * this.width;
-                    const cy = (orb.y + Math.cos(t * 0.8) * 0.16) * this.height;
-                    const rad = 160 * orb.r * scale;
-                    const sp = this.sprites[orb.key];
-                    if (sp) ctx.drawImage(sp, cx - rad, cy - rad, rad * 2, rad * 2);
-                }
-            }
         }
 
         /* ==================================================================
-           PROCESADOR APPLE MUSIC DOUBLE SCRIM + VIBRANCY
-           Ajusta sombras/brillos y satura los colores de la portada antes
-           de alimentar el MeshGradientRenderer para el look exacto de Apple Music
-           ================================================================== */
-        function prepareAppleMusicCoverTexture(imgUrl, dominantHint) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = "anonymous";
-                img.onload = () => {
-                    try {
-                        const size = 96;
-                        const canvas = document.createElement('canvas');
-                        canvas.width = size;
-                        canvas.height = size;
-                        const ctx = canvas.getContext('2d');
-
-                        ctx.filter = 'blur(2px) saturate(1.45)';
-                        ctx.drawImage(img, 0, 0, size, size);
-                        ctx.filter = 'none';
-
-                        const imageData = ctx.getImageData(0, 0, size, size);
-                        const d = imageData.data;
-
-                        // Encontrar el color vivo dominante para teñir sombras negras
-                        let sumR = 0, sumG = 0, sumB = 0, weightSum = 0;
-                        for (let i = 0; i < d.length; i += 16) {
-                            const r = d[i], g = d[i+1], b = d[i+2];
-                            const max = Math.max(r, g, b), min = Math.min(r, g, b);
-                            const sat = max === 0 ? 0 : (max - min) / max;
-                            const w = 0.2 + sat * 2.5;
-                            sumR += r * w;
-                            sumG += g * w;
-                            sumB += b * w;
-                            weightSum += w;
-                        }
-                        const tintR = weightSum ? (sumR / weightSum) : (dominantHint?.r || 80);
-                        const tintG = weightSum ? (sumG / weightSum) : (dominantHint?.g || 90);
-                        const tintB = weightSum ? (sumB / weightSum) : (dominantHint?.b || 140);
-
-                        // Aplicar Double Scrim + Vibrancy por píxel
-                        const satBoost = 1.65;
-                        for (let i = 0; i < d.length; i += 4) {
-                            let r = d[i] / 255;
-                            let g = d[i+1] / 255;
-                            let b = d[i+2] / 255;
-
-                            // 1. Boost de saturación alrededor de la luminancia
-                            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-                            r = Math.max(0, Math.min(1, lum + (r - lum) * satBoost));
-                            g = Math.max(0, Math.min(1, lum + (g - lum) * satBoost));
-                            b = Math.max(0, Math.min(1, lum + (b - lum) * satBoost));
-
-                            // 2. Shadow Lift (evita manchas negras muertas en portadas oscuras)
-                            const shadowWeight = Math.max(0, 1 - lum * 3.0) * 0.22;
-                            r = r * (1 - shadowWeight) + (tintR / 255) * 0.42 * shadowWeight;
-                            g = g * (1 - shadowWeight) + (tintG / 255) * 0.42 * shadowWeight;
-                            b = b * (1 - shadowWeight) + (tintB / 255) * 0.42 * shadowWeight;
-
-                            // 3. Highlight Scrim (evita blanco quemado detrás de las letras)
-                            const compress = (v) => (v > 0.68 ? 0.68 + (v - 0.68) * 0.34 : v);
-                            r = compress(r);
-                            g = compress(g);
-                            b = compress(b);
-
-                            d[i]   = Math.round(r * 255);
-                            d[i+1] = Math.round(g * 255);
-                            d[i+2] = Math.round(b * 255);
-                        }
-
-                        ctx.putImageData(imageData, 0, 0);
-
-                        const processedImg = new Image();
-                        processedImg.onload = () => resolve(processedImg);
-                        processedImg.onerror = () => resolve(null);
-                        processedImg.src = canvas.toDataURL('image/png');
-                    } catch (err) {
-                        resolve(null);
-                    }
-                };
-                img.onerror = () => resolve(null);
-                img.src = imgUrl;
-            });
-        }
-
-        async function initAppleMusicBackgrounds() {
-            const bgWrap = document.getElementById('ambient-bg');
-            const npWrap = document.querySelector('#np-fs .np-bg-wrap');
-
-            try {
-                const { BackgroundRender, MeshGradientRenderer } = await window.__AMLLReady;
-                if (BackgroundRender && MeshGradientRenderer) {
-                    bgMesh = BackgroundRender.new(MeshGradientRenderer);
-                    npMesh = BackgroundRender.new(MeshGradientRenderer);
-
-                    [bgMesh, npMesh].forEach(inst => {
-                        if (typeof inst.setFPS === 'function') inst.setFPS(60);
-                        if (typeof inst.setRenderScale === 'function') inst.setRenderScale(0.75);
-                        if (typeof inst.setFlowSpeed === 'function') inst.setFlowSpeed(1.15);
-                        if (typeof inst.setHasLyric === 'function') inst.setHasLyric(false);
-                        if (typeof inst.setLowFreqVolume === 'function') inst.setLowFreqVolume(0.28);
-                    });
-
-                    bgWrap.insertBefore(bgMesh.getElement(), bgWrap.firstChild);
-                    npWrap.insertBefore(npMesh.getElement(), npWrap.firstChild);
-
-                    syncBackgroundState();
-                    if (currentCoverUrl) {
-                        await applyAlbumToAppleMesh(currentCoverUrl, currentSongTitle);
-                    }
-                    return;
-                }
-            } catch (err) {
-                console.warn("MeshGradientRenderer fallback activated:", err);
-            }
-
-            usingFallback2D = true;
-            bgFallback = new AppleMusicFallback2D(bgWrap);
-            npFallback = new AppleMusicFallback2D(npWrap);
-        }
-
-        async function applyAlbumToAppleMesh(coverUrl, songTitle = '') {
-            currentCoverUrl = coverUrl;
-            currentSongTitle = songTitle;
-            const reqId = ++meshRequestId;
-
-            const list = [bgMesh, npMesh].filter(Boolean);
-            if (!list.length) return;
-
-            const processedTexture = await prepareAppleMusicCoverTexture(coverUrl);
-            if (reqId !== meshRequestId) return;
-
-            const sourceToLoad = processedTexture || coverUrl;
-            for (const inst of list) {
-                try {
-                    await inst.setAlbum(sourceToLoad);
-                } catch (err) {
-                    try {
-                        await inst.setAlbum(coverUrl);
-                    } catch (e2) {}
-                }
-            }
-        }
-
-        function syncBackgroundState() {
-            if (usingFallback2D) return;
-            if (document.hidden) {
-                if (bgMesh && typeof bgMesh.pause === 'function') bgMesh.pause();
-                if (npMesh && typeof npMesh.pause === 'function') npMesh.pause();
-                return;
-            }
-            if (isNPOpen) {
-                if (bgMesh && typeof bgMesh.pause === 'function') bgMesh.pause();
-                if (npMesh && typeof npMesh.resume === 'function') npMesh.resume();
-            } else {
-                if (npMesh && typeof npMesh.pause === 'function') npMesh.pause();
-                if (bgMesh && typeof bgMesh.resume === 'function') bgMesh.resume();
-            }
-        }
-
-        /* ==================================================================
-           EXTRACCIÓN DE ACENTO NATURAL ESTILO APPLE MUSIC
+           PROCESADOR ESPACIAL DOUBLE-SCRIM + EXTRACTOR IZQUIERDA/DERECHA
            ================================================================== */
         function rgbToHsl(r, g, b) {
             r /= 255; g /= 255; b /= 255;
@@ -1190,160 +1259,153 @@
             };
         }
 
-        function boostScrimColor(c) {
-            const hsl = rgbToHsl(c.r, c.g, c.b);
-            const s = Math.min(0.88, Math.max(0.48, hsl.s * 1.45));
-            const l = Math.min(0.58, Math.max(0.24, hsl.l));
-            return hslToRgb(hsl.h, s, l);
-        }
-
-        function extractAppleMusicPalette(imgUrl, songTitle = '') {
+        function processCoverAndExtractSpatialColors(coverUrl, songTitle) {
+            const reqId = ++bgRequestId;
             const img = new Image();
             img.crossOrigin = "anonymous";
-            img.src = imgUrl;
 
             img.onload = () => {
+                if (reqId !== bgRequestId) return;
                 try {
+                    const size = 64;
                     const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
                     const ctx = canvas.getContext('2d');
-                    canvas.width = 48;
-                    canvas.height = 48;
-                    ctx.drawImage(img, 0, 0, 48, 48);
-                    const data = ctx.getImageData(0, 0, 48, 48).data;
+                    ctx.drawImage(img, 0, 0, size, size);
 
-                    const quadSums = [
-                        { r: 0, g: 0, b: 0, n: 0 },
-                        { r: 0, g: 0, b: 0, n: 0 },
-                        { r: 0, g: 0, b: 0, n: 0 },
-                        { r: 0, g: 0, b: 0, n: 0 }
-                    ];
-                    let bestAccent = { r: 250, g: 36, b: 60, score: -1 };
+                    const imageData = ctx.getImageData(0, 0, size, size);
+                    const d = imageData.data;
 
-                    for (let y = 0; y < 48; y += 2) {
-                        for (let x = 0; x < 48; x += 2) {
-                            const idx = (y * 48 + x) * 4;
-                            const r = data[idx], g = data[idx+1], b = data[idx+2];
-                            const qIdx = (y < 24 ? 0 : 2) + (x < 24 ? 0 : 1);
-                            quadSums[qIdx].r += r;
-                            quadSums[qIdx].g += g;
-                            quadSums[qIdx].b += b;
-                            quadSums[qIdx].n++;
+                    // 1. Calcular el tono general para rescate de sombras y extraer mejor color de cada mitad (izq/der)
+                    let leftBest = { r: 60, g: 160, b: 230, score: -1 };
+                    let rightBest = { r: 160, g: 85, b: 230, score: -1 };
+                    let sumR = 0, sumG = 0, sumB = 0, weightSum = 0;
 
+                    for (let y = 0; y < size; y++) {
+                        for (let x = 0; x < size; x++) {
+                            const i = (y * size + x) * 4;
+                            const r = d[i], g = d[i+1], b = d[i+2];
                             const hsl = rgbToHsl(r, g, b);
-                            if (hsl.l > 0.16 && hsl.l < 0.84) {
-                                const score = hsl.s * (1.0 - Math.abs(hsl.l - 0.54) * 1.1);
-                                if (score > bestAccent.score) {
-                                    bestAccent = { r, g, b, score, hsl };
+                            const w = 0.25 + hsl.s * 2.5;
+                            sumR += r * w;
+                            sumG += g * w;
+                            sumB += b * w;
+                            weightSum += w;
+
+                            if (hsl.l > 0.14 && hsl.l < 0.85) {
+                                const score = hsl.s * (1.0 - Math.abs(hsl.l - 0.54) * 1.15);
+                                if (x < size / 2 && score > leftBest.score) {
+                                    leftBest = { r, g, b, score, hsl };
+                                } else if (x >= size / 2 && score > rightBest.score) {
+                                    rightBest = { r, g, b, score, hsl };
                                 }
                             }
                         }
                     }
 
-                    const qColors = quadSums.map(q => boostScrimColor({
-                        r: Math.round(q.r / Math.max(1, q.n)),
-                        g: Math.round(q.g / Math.max(1, q.n)),
-                        b: Math.round(q.b / Math.max(1, q.n))
-                    }));
+                    const tintR = weightSum ? (sumR / weightSum) : 80;
+                    const tintG = weightSum ? (sumG / weightSum) : 95;
+                    const tintB = weightSum ? (sumB / weightSum) : 140;
 
-                    const accHsl = bestAccent.hsl || rgbToHsl(qColors[0].r, qColors[0].g, qColors[0].b);
-                    const acc1 = hslToRgb(accHsl.h, Math.min(0.90, Math.max(0.58, accHsl.s * 1.2)), Math.min(0.64, Math.max(0.50, accHsl.l)));
-                    const acc2 = hslToRgb(accHsl.h + 22, Math.min(0.86, Math.max(0.52, accHsl.s)), Math.min(0.68, Math.max(0.54, accHsl.l + 0.05)));
-                    const bgBase = hslToRgb(accHsl.h, Math.min(0.55, accHsl.s * 0.7), 0.10);
+                    // 2. Aplicar Apple Music Double Scrim + Vibrancy respetando la posición exacta de cada píxel
+                    const satBoost = 1.72;
+                    for (let i = 0; i < d.length; i += 4) {
+                        let r = d[i] / 255;
+                        let g = d[i+1] / 255;
+                        let b = d[i+2] / 255;
 
-                    targetPalette = {
-                        c1: qColors[0],
-                        c2: qColors[1],
-                        c3: qColors[2],
-                        c4: qColors[3],
-                        bg: bgBase
-                    };
-                    paletteAnimating = true;
-                    applyAppleAccentCSS(acc1, acc2, bgBase);
+                        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                        r = Math.max(0, Math.min(1, lum + (r - lum) * satBoost));
+                        g = Math.max(0, Math.min(1, lum + (g - lum) * satBoost));
+                        b = Math.max(0, Math.min(1, lum + (b - lum) * satBoost));
+
+                        // Rescate de sombras negras hacia tinte de color
+                        const shadowWeight = Math.max(0, 1 - lum * 3.0) * 0.22;
+                        r = r * (1 - shadowWeight) + (tintR / 255) * 0.40 * shadowWeight;
+                        g = g * (1 - shadowWeight) + (tintG / 255) * 0.40 * shadowWeight;
+                        b = b * (1 - shadowWeight) + (tintB / 255) * 0.40 * shadowWeight;
+
+                        // Compresión de blancos altos para legibilidad de letras
+                        const compress = (v) => (v > 0.70 ? 0.70 + (v - 0.70) * 0.32 : v);
+                        d[i]   = Math.round(compress(r) * 255);
+                        d[i+1] = Math.round(compress(g) * 255);
+                        d[i+2] = Math.round(compress(b) * 255);
+                    }
+
+                    ctx.putImageData(imageData, 0, 0);
+
+                    // 3. Alimentar ambos motores WebGL con la textura espacial exacta
+                    if (bgEngine) bgEngine.setTextureCanvas(canvas);
+                    if (npEngine) npEngine.setTextureCanvas(canvas);
+
+                    // 4. Actualizar variables de cristal y acentos desde mitad izquierda y derecha
+                    const lHsl = leftBest.hsl || rgbToHsl(tintR, tintG, tintB);
+                    const rHsl = rightBest.hsl || rgbToHsl(tintR, tintG, tintB);
+                    const acc1 = hslToRgb(lHsl.h, Math.min(0.92, Math.max(0.58, lHsl.s * 1.25)), Math.min(0.65, Math.max(0.52, lHsl.l)));
+                    const acc2 = hslToRgb(rHsl.h, Math.min(0.92, Math.max(0.58, rHsl.s * 1.25)), Math.min(0.65, Math.max(0.52, rHsl.l)));
+                    const bgBase = hslToRgb((lHsl.h + rHsl.h) * 0.5, 0.48, 0.08);
+
+                    applySpatialAccentCSS(acc1, acc2, bgBase);
                     return;
                 } catch (e) {}
-                applyFallbackAppleColors(songTitle);
+                applyFallbackSpatialGradient(songTitle);
             };
 
-            img.onerror = () => applyFallbackAppleColors(songTitle);
+            img.onerror = () => {
+                if (reqId === bgRequestId) applyFallbackSpatialGradient(songTitle);
+            };
+
+            img.src = coverUrl;
         }
 
-        function applyFallbackAppleColors(songTitle = '') {
+        function applyFallbackSpatialGradient(songTitle = '') {
             const norm = normalizeStr(songTitle);
-            let acc1 = { r: 250, g: 36, b: 60 };
-            let acc2 = { r: 255, g: 94, b: 126 };
-            let bg = { r: 12, g: 12, b: 18 };
+            let acc1 = { r: 72, g: 196, b: 235 };
+            let acc2 = { r: 157, g: 78, b: 221 };
+            let bgBase = { r: 12, g: 14, b: 24 };
 
-            if (norm.includes('paradixe')) {
+            if (norm.includes('susu')) {
+                acc1 = { r: 244, g: 63, b: 142 };
+                acc2 = { r: 56, g: 189, b: 248 };
+                bgBase = { r: 16, g: 10, b: 24 };
+            } else if (norm.includes('paradixe')) {
                 acc1 = { r: 34, g: 211, b: 94 };
-                acc2 = { r: 56, g: 239, b: 125 };
-                bg = { r: 10, g: 28, b: 18 };
-                targetPalette = {
-                    c1: { r: 32, g: 175, b: 84 },
-                    c2: { r: 48, g: 205, b: 122 },
-                    c3: { r: 22, g: 125, b: 74 },
-                    c4: { r: 18, g: 85, b: 58 },
-                    bg
-                };
+                acc2 = { r: 16, g: 185, b: 129 };
+                bgBase = { r: 8, g: 20, b: 14 };
             } else if (norm.includes('old skul')) {
                 acc1 = { r: 92, g: 184, b: 255 };
                 acc2 = { r: 245, g: 130, b: 174 };
-                bg = { r: 16, g: 22, b: 36 };
-                targetPalette = {
-                    c1: { r: 78, g: 162, b: 220 },
-                    c2: { r: 218, g: 118, b: 160 },
-                    c3: { r: 68, g: 180, b: 170 },
-                    c4: { r: 128, g: 108, b: 192 },
-                    bg
-                };
+                bgBase = { r: 14, g: 18, b: 30 };
             } else if (norm.includes('suenos')) {
                 acc1 = { r: 162, g: 120, b: 255 };
                 acc2 = { r: 235, g: 98, b: 148 };
-                bg = { r: 16, g: 12, b: 28 };
-                targetPalette = {
-                    c1: { r: 115, g: 78, b: 182 },
-                    c2: { r: 190, g: 72, b: 125 },
-                    c3: { r: 65, g: 126, b: 200 },
-                    c4: { r: 48, g: 38, b: 102 },
-                    bg
-                };
-            } else {
-                acc1 = { r: 72, g: 196, b: 235 };
-                acc2 = { r: 148, g: 110, b: 235 };
-                bg = { r: 12, g: 16, b: 28 };
-                targetPalette = {
-                    c1: { r: 48, g: 138, b: 185 },
-                    c2: { r: 112, g: 72, b: 175 },
-                    c3: { r: 34, g: 82, b: 145 },
-                    c4: { r: 25, g: 36, b: 74 },
-                    bg
-                };
+                bgBase = { r: 14, g: 11, b: 26 };
             }
-            paletteAnimating = true;
-            applyAppleAccentCSS(acc1, acc2, bg);
+
+            // Crear textura sintética dividida espacialmente como respaldo
+            const sc = document.createElement('canvas');
+            sc.width = 64; sc.height = 64;
+            const sctx = sc.getContext('2d');
+            const grad = sctx.createLinearGradient(0, 0, 64, 64);
+            grad.addColorStop(0, `rgb(${acc1.r}, ${acc1.g}, ${acc1.b})`);
+            grad.addColorStop(1, `rgb(${acc2.r}, ${acc2.g}, ${acc2.b})`);
+            sctx.fillStyle = grad;
+            sctx.fillRect(0, 0, 64, 64);
+
+            if (bgEngine) bgEngine.setTextureCanvas(sc);
+            if (npEngine) npEngine.setTextureCanvas(sc);
+            applySpatialAccentCSS(acc1, acc2, bgBase);
         }
 
-        function applyAppleAccentCSS(acc1, acc2, bgBase) {
+        function applySpatialAccentCSS(acc1, acc2, bgBase) {
             const root = document.documentElement;
             root.style.setProperty('--accent-1', `rgb(${acc1.r}, ${acc1.g}, ${acc1.b})`);
             root.style.setProperty('--accent-2', `rgb(${acc2.r}, ${acc2.g}, ${acc2.b})`);
             root.style.setProperty('--accent-glow', `rgba(${acc1.r}, ${acc1.g}, ${acc1.b}, 0.36)`);
+            root.style.setProperty('--glass-left', `rgba(${acc1.r}, ${acc1.g}, ${acc1.b}, 0.12)`);
+            root.style.setProperty('--glass-right', `rgba(${acc2.r}, ${acc2.g}, ${acc2.b}, 0.12)`);
             root.style.setProperty('--bg-deep', `rgb(${bgBase.r}, ${bgBase.g}, ${bgBase.b})`);
-        }
-
-        function interpolateFallbackPalette(dtFactor = 1) {
-            if (!paletteAnimating || !usingFallback2D) return;
-            const step = Math.min(0.25, 0.055 * dtFactor);
-            let maxDiff = 0;
-            ['c1', 'c2', 'c3', 'c4', 'bg'].forEach(k => {
-                ['r', 'g', 'b'].forEach(ch => {
-                    const diff = targetPalette[k][ch] - currentPalette[k][ch];
-                    maxDiff = Math.max(maxDiff, Math.abs(diff));
-                    currentPalette[k][ch] += diff * step;
-                });
-            });
-            if (bgFallback) bgFallback.rebuildSprites();
-            if (npFallback) npFallback.rebuildSprites();
-            if (maxDiff < 0.35) paletteAnimating = false;
         }
 
         /* ==================================================================
@@ -1616,8 +1678,7 @@
             document.getElementById('player-img').src = song.cover;
             document.getElementById('np-img-large').src = song.cover;
             
-            applyAlbumToAppleMesh(song.cover, song.title);
-            extractAppleMusicPalette(song.cover, song.title);
+            processCoverAndExtractSpatialColors(song.cover, song.title);
             fetchLyrics(song.lrc);
         }
 
@@ -1673,7 +1734,7 @@
                 _lyricLastFrameMs = null;
                 ui.np.classList.add('active'); 
                 ui.app.classList.add('scaled'); 
-                syncBackgroundState();
+                if (!usingFallback2D && npEngine) npEngine.resize();
                 if (lyricPlayer) {
                     lyricPlayer.setCurrentTime(Math.round(activeAudio.currentTime * 1000), true);
                     setTimeout(() => lyricPlayer.calcLayout(true, true), 50);
@@ -1681,7 +1742,7 @@
             } else { 
                 ui.np.classList.remove('active'); 
                 ui.app.classList.remove('scaled'); 
-                syncBackgroundState();
+                if (!usingFallback2D && bgEngine) bgEngine.resize();
             }
         }
 
@@ -1692,10 +1753,10 @@
 
         async function ensureLyricPlayer() {
             if (lyricPlayer) return lyricPlayer;
-            const { LyricPlayer } = await window.__AMLLReady;
-            if (!LyricPlayer) throw new Error("AMLL Core not loaded");
+            const LyricPlayerCtor = await window.__AMLLReady;
+            if (!LyricPlayerCtor) throw new Error("AMLL Core not loaded");
             
-            lyricPlayer = new LyricPlayer();
+            lyricPlayer = new LyricPlayerCtor();
 
             lyricPlayer.setEnableSpring(true);
             lyricPlayer.setEnableBlur(true);
@@ -1922,7 +1983,7 @@
         }
 
         /* ==================================================================
-           BUCLE DE RENDERIZADO PRINCIPAL (APPLE MUSIC MESH + LYRICS)
+           BUCLE DE RENDERIZADO PRINCIPAL (SPATIAL LIQUID + LYRICS)
            ================================================================== */
         function renderLoop(rafTime) {
             if (!rafTime) rafTime = performance.now();
@@ -1931,21 +1992,15 @@
                 const dtMs = _lastBgFrameMs ? Math.min(60, rafTime - _lastBgFrameMs) : 16.67;
                 _lastBgFrameMs = rafTime;
                 const dtSec = dtMs / 1000;
-                const dtFactor = dtMs / 16.67;
 
                 const rawEnergy = getAudioEnergy();
                 beatEnvelope += (rawEnergy - beatEnvelope) * (rawEnergy > beatEnvelope ? 0.28 : 0.08);
+                spatialTime += dtSec * (0.95 + beatEnvelope * 1.15);
 
-                if (usingFallback2D) {
-                    fallbackTime += dtSec * (0.8 + beatEnvelope * 0.6);
-                    interpolateFallbackPalette(dtFactor);
-                    if (isNPOpen && npFallback) npFallback.render(fallbackTime, beatEnvelope);
-                    else if (!isNPOpen && bgFallback) bgFallback.render(fallbackTime, beatEnvelope);
+                if (isNPOpen) {
+                    if (npEngine) npEngine.render(spatialTime, dtSec, beatEnvelope);
                 } else {
-                    const activeMesh = isNPOpen ? npMesh : bgMesh;
-                    if (activeMesh && typeof activeMesh.setLowFreqVolume === 'function') {
-                        activeMesh.setLowFreqVolume(0.24 + beatEnvelope * 0.78);
-                    }
+                    if (bgEngine) bgEngine.render(spatialTime, dtSec, beatEnvelope);
                 }
 
                 if (activeAudio.duration && !isNaN(activeAudio.duration)) {
@@ -2050,14 +2105,13 @@
             ui.iconNp = document.getElementById('icon-play-np');
             ui.volDesk = document.getElementById('vol-fill-desk');
 
-            initAppleMusicBackgrounds();
+            initSpatialBackgrounds();
 
             renderGrid(cancionesData, 'grid-songs', 'song');
             renderGrid(albumsData, 'grid-albums', 'album');
             renderGrid(artistsData, 'grid-artists', 'artist');
             
             document.getElementById('search-input').addEventListener('input', handleSearch);
-            document.addEventListener('visibilitychange', syncBackgroundState);
             document.body.addEventListener('click', ensureAudioContext, { once: true });
             document.body.addEventListener('touchstart', ensureAudioContext, { once: true });
 
